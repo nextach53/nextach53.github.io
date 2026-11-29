@@ -61,7 +61,7 @@
    "validity": "Lifetime (One Time)"
   },
   {
-   "code": "NX-NXAC",
+   "code": "NX-SUPP",
    "details": "NEXTACH Support",
    "discount": 0,
    "hsn": "997331",
@@ -70,16 +70,16 @@
    "validity": "1 Year"
   },
   {
-   "code": "NX-AUSS",
-   "details": "Users",
+   "code": "NX-USER",
+   "details": "Users (1 Admin + 2 Users)",
    "discount": 0,
    "hsn": "997331",
-   "offer": 249,
-   "price": 249,
+   "offer": 499,
+   "price": 499,
    "validity": "1 Year"
   },
   {
-   "code": "NX-ABRS",
+   "code": "NX-COMP",
    "details": "Company / Branch",
    "discount": 0,
    "hsn": "997331",
@@ -88,7 +88,7 @@
    "validity": "1 Year"
   },
   {
-   "code": "NX-AEMS",
+   "code": "NX-EMP",
    "details": "Employee (PUNCH)",
    "discount": 0,
    "hsn": "997331",
@@ -106,7 +106,7 @@
    "validity": "1 Time"
   },
   {
-   "code": "NX-ONSP",
+   "code": "NX-WEBS",
    "details": "Web Services",
    "discount": 0,
    "hsn": "998313",
