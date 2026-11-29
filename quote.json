@@ -30,8 +30,8 @@
    "details": "NEXTACH BOOK - Accounts & Inventory Management System (GST) - One-time Licence",
    "discount": 0,
    "hsn": "997331",
-   "offer": 4999,
-   "price": 4999,
+   "offer": 9999,
+   "price": 9999,
    "validity": "Lifetime (One Time)"
   },
   {
@@ -39,8 +39,8 @@
    "details": "NEXTACH PUNCH - Staff Attendance & Payroll App - One-time Licence",
    "discount": 0,
    "hsn": "997331",
-   "offer": 2999,
-   "price": 2999,
+   "offer": 4999,
+   "price": 4999,
    "validity": "Lifetime (One Time)"
   },
   {
@@ -48,8 +48,8 @@
    "details": "NEXTACH FEE - Tutorial & Coaching Institute Management System - One-time Licence",
    "discount": 0,
    "hsn": "997331",
-   "offer": 3999,
-   "price": 3999,
+   "offer": 4999,
+   "price": 4999,
    "validity": "Lifetime (One Time)"
   },
   {
@@ -57,8 +57,8 @@
    "details": "NEXTACH DORMA - Hostel & PG Management System - One-time Licence",
    "discount": 0,
    "hsn": "997331",
-   "offer": 3999,
-   "price": 3999,
+   "offer": 4999,
+   "price": 4999,
    "validity": "Lifetime (One Time)"
   },
   {
@@ -66,22 +66,13 @@
    "details": "NEXTACH Access & Support - Annual (5 Branches; 1 Admin; 1 Manager per branch + 5 Users (any branch) + 2 Locations per branch)",
    "discount": 0,
    "hsn": "997331",
-   "offer": 2499,
-   "price": 2499,
+   "offer": 999,
+   "price": 999,
    "validity": "1 Year"
   },
   {
    "code": "NX-AUSS",
-   "details": "Extra User",
-   "discount": 0,
-   "hsn": "997331",
-   "offer": 249,
-   "price": 249,
-   "validity": "1 Year"
-  },
-  {
-   "code": "NX-ALCS",
-   "details": "Extra Location (Godown / Store)",
+   "details": "Users",
    "discount": 0,
    "hsn": "997331",
    "offer": 249,
@@ -90,11 +81,11 @@
   },
   {
    "code": "NX-ABRS",
-   "details": "Extra Company / Branch",
+   "details": "Company / Branch",
    "discount": 0,
    "hsn": "997331",
-   "offer": 499,
-   "price": 499,
+   "offer": 999,
+   "price": 999,
    "validity": "1 Year"
   },
   {
@@ -120,15 +111,6 @@
    "details": "Web Services",
    "discount": 0,
    "hsn": "998313",
-   "offer": 999,
-   "price": 999,
-   "validity": "1 Year"
-  },
-  {
-   "code": "NX-PNAC",
-   "details": "PUNCH Access & Support - Annual (1 Admin + 2 Users + Location Punching)",
-   "discount": 0,
-   "hsn": "997331",
    "offer": 999,
    "price": 999,
    "validity": "1 Year"
