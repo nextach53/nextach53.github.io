@@ -2,21 +2,21 @@
  "bundle": {
   "BOOK": {
    "branches": 0,
-   "code": "NX-NXAC",
+   "code": "NX-SUPP",
    "users": 0
   },
   "DORMA": {
    "branches": 0,
-   "code": "NX-NXAC",
+   "code": "NX-SUPP",
    "users": 0
   },
   "FEE": {
    "branches": 0,
-   "code": "NX-NXAC",
+   "code": "NX-SUPP",
    "users": 0
   },
   "PUNCH": {
-   "code": "NX-NXAC",
+   "code": "NX-SUPP",
    "employees": 0,
    "users": 0
   }
