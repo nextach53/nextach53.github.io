@@ -14,18 +14,18 @@
   // product -> its requirement fields (key, label, default, min, max)
   var PRODUCTS = [
     { p: "BOOK", name: "NEXTACH BOOK", what: "Accounts, billing, GST & stock", img: "product_book.png",
-      fields: [["users", "Users (Admin + Managers + Users)", 11, 1, 500], ["branches", "Companies / branches", 5, 1, 100],
-               ["locations", "Stock locations (godowns / stores) in total", 10, 1, 200]] },
+      fields: [["branches", "Companies / branches", 1, 1, 100], ["users", "Users (including Admin)", 3, 1, 500]] },   // 29-11-2026: locations unlimited
     { p: "PUNCH", name: "NEXTACH PUNCH", what: "Staff attendance & payroll (Android)", img: "product_punch.png",
       fields: [["users", "Users (including Admin)", 3, 1, 500], ["employees", "Employees", 5, 1, 10000]] },
     { p: "FEE", name: "NEXTACH FEE", what: "Coaching & tutorial institutes", img: "product_fee.png",
-      fields: [["users", "Users (Admin + Managers + Users)", 11, 1, 500], ["branches", "Branches", 5, 1, 100]] },
+      fields: [["branches", "Branches", 1, 1, 100], ["users", "Users (including Admin)", 3, 1, 500]] },
     { p: "DORMA", name: "NEXTACH DORMA", what: "Hostels & PGs", img: "product_dorma.png",
-      fields: [["users", "Users (Admin + Managers + Users)", 11, 1, 500], ["branches", "Branches / hostels", 5, 1, 100]] }
+      fields: [["branches", "Branches / hostels", 1, 1, 100], ["users", "Users (including Admin)", 3, 1, 500]] }
   ];
-  // 25-11-2026 (owner): what the yearly Access & Support includes - quote.json "bundle" (sa_app ACCESS_BUNDLE) wins
-  var BUNDLE = { BOOK: { code: "NX-NXAC", branches: 5, users: 11, locations: 10 }, FEE: { code: "NX-NXAC", branches: 5, users: 11 },
-    DORMA: { code: "NX-NXAC", branches: 5, users: 11 }, PUNCH: { code: "NX-PNAC", users: 3, employees: 0 } };
+  // 29-11-2026 (owner): Access & Support includes nothing - every company / branch and user is charged, + Web Services;
+  // stock locations unlimited. quote.json "bundle" (sa_app ACCESS_BUNDLE) wins over this fallback.
+  var BUNDLE = { BOOK: { code: "NX-NXAC", branches: 0, users: 0 }, FEE: { code: "NX-NXAC", branches: 0, users: 0 },
+    DORMA: { code: "NX-NXAC", branches: 0, users: 0 }, PUNCH: { code: "NX-NXAC", users: 0, employees: 0 } };   // 29-11-2026: same Access for all
   var PRICE = {}, chosen = {}, req = {};
   var $ = function (id) { return document.getElementById(id); };
   var form = $("q-form");
@@ -44,12 +44,12 @@
     PRODUCTS.forEach(function (d) {
       var p = d.p; if (!chosen[p]) return;
       var r = req[p] || {}, b = BUNDLE[p];
-      // 25-11-2026: one-time software + its Access & Support (bundle) + only what is above the bundle; BOOK + PUNCH pay both
+      // one-time software + its Access & Support + 29-11-2026: every company / branch and user asked for; ONE Access for BOOK + PUNCH
       add("NX-" + p, 1, p === "PUNCH" && chosen.BOOK);   // 26-11-2026: with BOOK the PUNCH software is free
-      add(b.code, 1);
-      add("NX-AUSS", clamp(r.users, 1, 500, b.users) - b.users);
-      if (b.branches) add("NX-ABRS", clamp(r.branches, 1, 100, b.branches) - b.branches);
-      if (b.locations) add("NX-ALCS", clamp(r.locations, 1, 200, b.locations) - b.locations);
+      if (!(b.code in idx)) add(b.code, 1);              // 29-11-2026 (owner): ONE Access & Support, even for BOOK + PUNCH
+      if (!(p === "PUNCH" && chosen.BOOK))                // 29-11-2026 (owner): BOOK + PUNCH - PUNCH pays employees only
+        add("NX-AUSS", clamp(r.users, 1, 500, Math.max(1, b.users || 0)) - (b.users || 0));
+      if ("branches" in b) add("NX-ABRS", clamp(r.branches, 1, 100, 1) - (b.branches || 0));
       if (p === "PUNCH") add("NX-AEMS", clamp(r.employees, 1, 10000, 5));
       if (r.remote && p !== "PUNCH") add("NX-ONSP", 1);   // 27-11-2026: PUNCH - location punching is in its Access & Support
     });
@@ -80,10 +80,11 @@
           if (r[f[0]] == null) r[f[0]] = f[2];
           return "<label>" + f[1] + '<input type="number" min="' + f[3] + '" max="' + f[4] + '" value="' + r[f[0]] + '" data-p="' + d.p + '" data-k="' + f[0] + '"></label>';
         }).join("") +
-        // 27-11-2026: PUNCH - location punching (GPS in PUNCH Wave) is included in PUNCH Access & Support
+        // 27-11-2026: PUNCH - location punching (GPS in PUNCH Wave) is included in Access & Support
         (d.p === "PUNCH" ? '<p class="q-hint">Included: face, ID-card, Bluetooth and location (GPS) punching.</p>'
           : '<label class="q-check"><input type="checkbox" data-p="' + d.p + '" data-k="remote"' + (r.remote ? " checked" : "") + "> " +
-            "Remote login (use it from a browser / mobile outside your office)</label>") + "</div></div>";
+            "Web Services - online login (use it from a browser / mobile outside your office)</label>" +
+            (d.p === "BOOK" ? '<p class="q-hint">Stock locations (godowns / shops): as many as you need, free.</p>' : "")) + "</div></div>";
     }).join("") || '<p class="q-hint">Choose a product above.</p>';
     $("q-reqs").querySelectorAll("input").forEach(function (i) {
       i.addEventListener("input", function () { req[i.dataset.p][i.dataset.k] = i.type === "checkbox" ? i.checked : i.value; calc(); });
