@@ -35,6 +35,8 @@
     return "₹" + (head ? head.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + "," + tail : tail);
   }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  // 30-11-2026: the Student & Faculty App (NX-APPS) is offered once the Price List gives it a price (quote.json)
+  function appsPriced() { return !!(PRICE["NX-APPS"] && PRICE["NX-APPS"].price > 0); }
   function clamp(v, lo, hi, d) { v = parseInt(v, 10); return isNaN(v) ? d : Math.max(lo, Math.min(hi, v)); }
 
   // ---- the same rules as Super Admin
@@ -52,6 +54,7 @@
       if ("branches" in b) add("NX-COMP", clamp(r.branches, 1, 100, 1) - (b.branches || 0));
       if (p === "PUNCH") add("NX-EMP", Math.ceil(clamp(r.employees, 1, 10000, 5) / 5));   // 30-11-2026: sets of 5 employees
       if (r.remote && p !== "PUNCH") add("NX-WEBS", 1);   // 27-11-2026: PUNCH - location punching is in its NEXTACH Support
+      if (r.apps && p === "FEE" && appsPriced()) add("NX-APPS", 1);   // 30-11-2026: FEE Student & Faculty App
     });
     return out;
   }
@@ -84,7 +87,9 @@
         (d.p === "PUNCH" ? '<p class="q-hint">Included: face, ID-card, Bluetooth and location (GPS) punching.</p>'
           : '<label class="q-check"><input type="checkbox" data-p="' + d.p + '" data-k="remote"' + (r.remote ? " checked" : "") + "> " +
             "Web Services - online login (use it from a browser / mobile outside your office)</label>" +
-            (d.p === "BOOK" ? '<p class="q-hint">Stock locations (godowns / shops): as many as you need, free.</p>' : "")) + "</div></div>";
+            (d.p === "BOOK" ? '<p class="q-hint">Stock locations (godowns / shops): as many as you need, free.</p>' : "") +
+            (d.p === "FEE" && appsPriced() ? '<label class="q-check"><input type="checkbox" data-p="FEE" data-k="apps"' + (r.apps ? " checked" : "") + "> " +
+              "Student &amp; Faculty App - phone app for faculty (daily performance, monthly targets, class attendance) and students (attendance by location, own performance)</label>" : "")) + "</div></div>";
     }).join("") || '<p class="q-hint">Choose a product above.</p>';
     $("q-reqs").querySelectorAll("input").forEach(function (i) {
       i.addEventListener("input", function () { req[i.dataset.p][i.dataset.k] = i.type === "checkbox" ? i.checked : i.value; calc(); });
@@ -116,7 +121,7 @@
   function waFallback() {
     var f = form, names = PRODUCTS.filter(function (d) { return chosen[d.p]; }).map(function (d) {
       var r = req[d.p] || {};
-      return d.name + " (" + d.fields.map(function (x) { return x[1].split(" (")[0] + ": " + r[x[0]]; }).join(", ") + (r.remote ? (d.p === "PUNCH" ? ", location punching" : ", remote login") : "") + ")";
+      return d.name + " (" + d.fields.map(function (x) { return x[1].split(" (")[0] + ": " + r[x[0]]; }).join(", ") + (r.remote ? (d.p === "PUNCH" ? ", location punching" : ", remote login") : "") + (r.apps && d.p === "FEE" ? ", Student & Faculty App" : "") + ")";
     });
     return "https://wa.me/" + WA + "?text=" + encodeURIComponent("Hello NEXTACH, please send me a quotation.\n\n" + names.join("\n") +
       "\n\nCompany: " + f.name.value + "\nContact: " + f.person.value + "\nCity: " + f.city.value + ", " + f.state.value +
@@ -158,6 +163,7 @@
     if (d.bundle) BUNDLE = d.bundle;
     if (d.home_state) HOME = d.home_state;
     if (d.gst_rate != null) GST = d.gst_rate;
+    if (chosen.FEE) drawReqs();     // 30-11-2026: the Student & Faculty App tick needs the prices
     calc();
   }).catch(function () {});
 })();
