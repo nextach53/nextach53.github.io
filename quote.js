@@ -54,7 +54,7 @@
       if ("branches" in b) add("NX-COMP", clamp(r.branches, 1, 100, 1) - (b.branches || 0));
       if (p === "PUNCH") add("NX-EMP", Math.ceil(clamp(r.employees, 1, 10000, 5) / 5));   // 30-11-2026: sets of 5 employees
       if (r.remote && p !== "PUNCH") add("NX-WEBS", 1);   // 27-11-2026: PUNCH - location punching is in its NEXTACH Support
-      if (r.apps && p === "FEE" && appsPriced()) add("NX-APPS", 1);   // 30-11-2026: FEE Student & Faculty App
+      if (r.apps && p === "FEE" && appsPriced()) { add("NX-APPO", 1); add("NX-APPS", 1); }   // 30-11-2026: FEE Student & Faculty App - one-time + yearly
     });
     return out;
   }
