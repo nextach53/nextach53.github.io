@@ -1,35 +1,35 @@
 {
  "products": {
   "BOOK": {
-   "built": "2026-12-01T15:51:14",
+   "built": "2026-12-02T22:24:56",
    "file": "NEXTACH_BOOK_Setup_V1.0.5.exe",
-   "updated": "2026-12-01T16:58:53",
+   "updated": "2026-12-02T22:51:20",
    "version": "1.0.5"
   },
   "DORMA": {
-   "built": "2026-12-01T15:51:14",
+   "built": "2026-12-02T21:58:20",
    "file": "NEXTACH_DORMA_Setup_V1.0.5.exe",
-   "updated": "2026-12-01T16:41:17",
+   "updated": "2026-12-02T22:24:28",
    "version": "1.0.5"
   },
   "FEE": {
-   "built": "2026-12-01T15:51:14",
+   "built": "2026-12-02T21:30:07",
    "file": "NEXTACH_FEE_Setup_V1.0.5.exe",
-   "updated": "2026-12-01T16:48:15",
+   "updated": "2026-12-02T21:57:46",
    "version": "1.0.5"
   },
   "PUNCH": {
-   "built": "2026-12-01T16:10:00",
-   "code": 53,
+   "built": "2026-12-02T20:33:54",
+   "code": 56,
    "file": "NEXTACH_PUNCH_V1.0.5.apk",
-   "updated": "2026-12-01T16:07:17",
+   "updated": "2026-12-02T20:33:48",
    "version": "1.0.5"
   },
   "PUNCH_WAVE": {
-   "built": "2026-12-01T16:10:05",
-   "code": 30,
+   "built": "2026-12-02T20:33:56",
+   "code": 33,
    "file": "NEXTACH_PUNCH_WAVE_V1.0.5.apk",
-   "updated": "2026-12-01T16:09:48",
+   "updated": "2026-12-02T20:29:58",
    "version": "1.0.5"
   }
  }
