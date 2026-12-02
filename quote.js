@@ -4,7 +4,7 @@
 // Super Admin (_quote_wanted in sa_app.py) - change both together.
 (function () {
   var API = "https://checkin.nextach.in/api/quote";
-  var WA = "919109955733";
+  var WA = "919179172153";
   var HOME = "Madhya Pradesh", GST = 18;
   var STATES = ["Andaman and Nicobar Islands", "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chandigarh",
     "Chhattisgarh", "Dadra and Nagar Haveli and Daman and Diu", "Delhi", "Goa", "Gujarat", "Haryana", "Himachal Pradesh",
@@ -14,18 +14,20 @@
   // product -> its requirement fields (key, label, default, min, max)
   var PRODUCTS = [
     { p: "BOOK", name: "NEXTACH BOOK", what: "Accounts, billing, GST & stock", img: "product_book.png",
-      fields: [["branches", "Companies / branches", 1, 1, 100], ["users", "Users (including Admin)", 3, 1, 500]] },   // 29-11-2026: locations unlimited
+      fields: [["branches", "Companies / branches", 3, 1, 100], ["users", "Users (including Admin)", 5, 1, 500]] },   // 29-11-2026: locations unlimited
     { p: "PUNCH", name: "NEXTACH PUNCH", what: "Staff attendance & payroll (Android)", img: "product_punch.png",
       fields: [["users", "Users (including Admin)", 3, 1, 500], ["employees", "Employees", 5, 1, 10000]] },
     { p: "FEE", name: "NEXTACH FEE", what: "Coaching & tutorial institutes", img: "product_fee.png",
-      fields: [["branches", "Branches", 1, 1, 100], ["users", "Users (including Admin)", 3, 1, 500]] },
+      fields: [["branches", "Branches", 3, 1, 100], ["users", "Users (including Admin)", 5, 1, 500]] },
     { p: "DORMA", name: "NEXTACH DORMA", what: "Hostels & PGs", img: "product_dorma.png",
-      fields: [["branches", "Branches / hostels", 1, 1, 100], ["users", "Users (including Admin)", 3, 1, 500]] }
+      fields: [["branches", "Branches / hostels", 3, 1, 100], ["users", "Users (including Admin)", 5, 1, 500]] }
   ];
   // 29-11-2026 (owner): NEXTACH Support includes nothing - every company / branch and user is charged, + Web Services;
   // stock locations unlimited. quote.json "bundle" (sa_app ACCESS_BUNDLE) wins over this fallback.
-  var BUNDLE = { BOOK: { code: "NX-SUPP", branches: 0, users: 0 }, FEE: { code: "NX-SUPP", branches: 0, users: 0 },
-    DORMA: { code: "NX-SUPP", branches: 0, users: 0 }, PUNCH: { code: "NX-SUPP", users: 0, employees: 0 } };   // 29-11-2026: same Access for all
+  // 02-12-2026 (owner): support WITH default values - BOOK / FEE / DORMA NX-PRDV (5 users + 3 branches), PUNCH NX-PNDV
+  // (3 users + 5 employees); above them NX-USER (3), NX-COMP (1), NX-EMP (3). BOOK + PUNCH: PUNCH software free, NX-PNDV paid.
+  var BUNDLE = { BOOK: { code: "NX-PRDV", branches: 3, users: 5 }, FEE: { code: "NX-PRDV", branches: 3, users: 5 },
+    DORMA: { code: "NX-PRDV", branches: 3, users: 5 }, PUNCH: { code: "NX-PNDV", users: 3, employees: 5 } };
   var PRICE = {}, chosen = {}, req = {};
   var $ = function (id) { return document.getElementById(id); };
   var form = $("q-form");
@@ -36,7 +38,7 @@
   }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   // 30-11-2026: the Student & Faculty App (NX-APPS) is offered once the Price List gives it a price (quote.json)
-  function appsPriced() { return !!(PRICE["NX-APPS"] && PRICE["NX-APPS"].price > 0); }
+  function appsPriced() { return !!(PRICE["NX-FEFA"] && PRICE["NX-FEFA"].price > 0); }   // 02-12-2026: NX-FEFA one-time
   function clamp(v, lo, hi, d) { v = parseInt(v, 10); return isNaN(v) ? d : Math.max(lo, Math.min(hi, v)); }
 
   // ---- the same rules as Super Admin
@@ -48,13 +50,12 @@
       var r = req[p] || {}, b = BUNDLE[p];
       // one-time software + its NEXTACH Support + 29-11-2026: every company / branch and user asked for; ONE Access for BOOK + PUNCH
       add("NX-" + p, 1, p === "PUNCH" && chosen.BOOK);   // 26-11-2026: with BOOK the PUNCH software is free
-      if (!(b.code in idx)) add(b.code, 1);              // 29-11-2026 (owner): ONE NEXTACH Support, even for BOOK + PUNCH
-      if (!(p === "PUNCH" && chosen.BOOK))                // 29-11-2026 (owner): BOOK + PUNCH - PUNCH pays employees only
-        add("NX-USER", Math.ceil((clamp(r.users, 1, 500, Math.max(1, b.users || 0)) - (b.users || 0)) / 3));   // 30-11-2026: packs of 3 users
-      if ("branches" in b) add("NX-COMP", clamp(r.branches, 1, 100, 1) - (b.branches || 0));
-      if (p === "PUNCH") add("NX-EMP", Math.ceil(clamp(r.employees, 1, 10000, 5) / 5));   // 30-11-2026: sets of 5 employees
+      add(b.code, 1);                                     // 02-12-2026: one support-with-defaults line per product
+      add("NX-USER", Math.ceil(Math.max(0, clamp(r.users, 1, 500, b.users || 1) - (b.users || 0)) / 3));   // above the default, packs of 3
+      if ("branches" in b) add("NX-COMP", Math.max(0, clamp(r.branches, 1, 100, b.branches || 1) - (b.branches || 0)));
+      if (p === "PUNCH") add("NX-EMP", Math.ceil(Math.max(0, clamp(r.employees, 1, 10000, b.employees || 5) - (b.employees || 0)) / 3));   // sets of 3
       if (r.remote && p !== "PUNCH") add("NX-WEBS", 1);   // 27-11-2026: PUNCH - location punching is in its NEXTACH Support
-      if (r.apps && p === "FEE" && appsPriced()) { add("NX-APPO", 1); add("NX-APPS", 1); }   // 30-11-2026: FEE Student & Faculty App - one-time + yearly
+      if (r.apps && p === "FEE" && appsPriced()) add("NX-FEFA", 1);   // 02-12-2026: FEE Student & Faculty App - one-time
     });
     return out;
   }
