@@ -165,3 +165,28 @@ document.querySelectorAll(".shots").forEach(function (box) {
   tabs.forEach(function (t, k) { t.addEventListener("click", function () { show(k); run(); }); });
   if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) run();
 });
+
+// 02-12-2026 Posters: filter by product and language
+document.addEventListener("DOMContentLoaded", function () {
+  var box = document.querySelector(".posters");
+  if (!box) return;
+  var f = { p: "", l: "" };
+  box.querySelectorAll(".pst-row").forEach(function (row) { var b = row.querySelector("button.on"); if (b) f[row.getAttribute("data-k")] = b.getAttribute("data-v"); });
+  function apply() {
+    box.querySelectorAll(".pst").forEach(function (c) {
+      var okP = !f.p || (" " + c.getAttribute("data-p") + " ").indexOf(" " + f.p + " ") >= 0;
+      var okL = !f.l || c.getAttribute("data-l") === f.l;
+      c.hidden = !(okP && okL);
+    });
+  }
+  box.querySelectorAll(".pst-row").forEach(function (row) {
+    row.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      row.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
+      f[row.getAttribute("data-k")] = b.getAttribute("data-v");
+      apply();
+    });
+  });
+  apply();
+});
