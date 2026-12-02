@@ -624,3 +624,22 @@ code { background: var(--bg2); padding: 1px 6px; border-radius: 5px; font-size: 
 .p-plan li:nth-last-child(2) { color: var(--muted); font-size: 13px; }
 .p-plan li.q { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
 .product.alt .p-plan { background: #fffdf7; }
+
+/* 02-12-2026 Posters (Marketing Kit) - filled in by Super Admin -> Publish to Website */
+.posters { padding: 72px 0; background: var(--bg2); }
+.pst-filters { display: flex; flex-direction: column; gap: 10px; align-items: center; margin: 22px 0 26px; }
+.pst-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.pst-row button { font: 600 14px Inter, "Segoe UI", sans-serif; padding: 7px 15px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--card); color: var(--ink); cursor: pointer; }
+.pst-row button.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+.pst-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 18px; }
+.pst { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+  box-shadow: 0 10px 24px -18px rgba(22, 36, 58, .5); }
+.pst[hidden] { display: none; }
+.pst img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; background: var(--bg); }
+.pst figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; padding: 10px 12px 12px; font-size: 13px; line-height: 1.35; }
+.pst figcaption b { flex: 1 1 100%; color: var(--ink); font-size: 14px; }
+.pst figcaption span { color: var(--muted); flex: 1; }
+.pst-dl { color: var(--teal); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.pst-dl:hover { text-decoration: underline; }
+@media (max-width: 520px) { .pst-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
