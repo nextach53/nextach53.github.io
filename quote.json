@@ -80,7 +80,7 @@
   },
   {
    "code": "NX-EMP",
-   "details": "Add. Employee (5 Nos)",
+   "details": "Add. Employee (3 Nos)",
    "discount": 0,
    "hsn": "997331",
    "offer": 499,
@@ -115,8 +115,8 @@
    "validity": "Lifetime (One Time)"
   },
   {
-   "code": "NX-BKDV",
-   "details": "Support + 3 Companies + 5 Users + Unlimited Storage Location",
+   "code": "NX-PRDV",
+   "details": "Support + 5 Users + 3 Branches",
    "discount": 0,
    "hsn": "997331",
    "offer": 1499,
@@ -124,26 +124,8 @@
    "validity": "1 Year"
   },
   {
-   "code": "NX-FEDV",
-   "details": "Support + 3 Branches + 5 Users",
-   "discount": 0,
-   "hsn": "997331",
-   "offer": 999,
-   "price": 999,
-   "validity": "1 Year"
-  },
-  {
-   "code": "NX-DRDV",
-   "details": "Support + 3 Branches + 5 Users",
-   "discount": 0,
-   "hsn": "997331",
-   "offer": 999,
-   "price": 999,
-   "validity": "1 Year"
-  },
-  {
    "code": "NX-PNDV",
-   "details": "Support + 5 Users + 5 Employees",
+   "details": "Support + 5 Users + 3 Employees",
    "discount": 0,
    "hsn": "997331",
    "offer": 999,
