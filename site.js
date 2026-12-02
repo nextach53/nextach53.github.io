@@ -2,6 +2,33 @@
 // Change the WhatsApp number here only.
 var WA = "919179172153";
 
+// 02-12-2026 Languages: English / हिन्दी / العربية / Kiswahili. The page stays written in English (Super Admin -> Publish
+// rewrites prices, versions and posters in it); the visible texts are swapped here from i18n_hi/ar/sw.json
+// (English -> translation, made by Developer\Web\Site_i18n\build.py). Numbers are placeholders: "₹2,499" or "1.0.5" in a
+// text is matched as a number, so a new price or version still finds its translation. Not translated = stays English.
+var NX_LANGS = [["en", "English"], ["hi", "हिन्दी"], ["ar", "العربية"], ["sw", "Kiswahili"]];
+var NX_NUM = /\d+(?:[.,:\-]\d+)*(?:\s?[AP]M\b)?/g;          // the same rule as build.py
+var nxLang = "en", nxDict = {}, nxCache = {};
+function nxNorm(s) { return s.replace(/\s+/g, " ").trim(); }
+function nxTpl(s) { var n = []; return { k: s.replace(NX_NUM, function (m) { n.push(m); return "{" + n.length + "}"; }), n: n }; }
+function nxPrep(raw) {       // {"English 3 users ₹499": "... 3 ... ₹499"} -> {"English {1} users ₹{2}": "... {1} ... ₹{2}"}
+  var d = {};
+  Object.keys(raw).forEach(function (en) {
+    var t = nxTpl(nxNorm(en)), used = {};
+    d[t.k] = String(raw[en]).replace(NX_NUM, function (m) {
+      for (var i = 0; i < t.n.length; i++) if (t.n[i] === m && !used[i]) { used[i] = 1; return "{" + (i + 1) + "}"; }
+      return m;
+    });
+  });
+  return d;
+}
+function nxT(s) {            // one English text -> the chosen language
+  if (nxLang === "en" || !s || !/[A-Za-z]/.test(s)) return s;
+  var t = nxTpl(nxNorm(s)), v = nxDict[t.k];
+  if (v == null) return s;
+  return s.match(/^\s*/)[0] + v.replace(/\{(\d+)\}/g, function (_m, i) { return t.n[i - 1]; }) + s.match(/\s*$/)[0];
+}
+
 function waLink(text) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text); }
 function external(a) { a.target = "_blank"; a.rel = "noopener"; }
 
@@ -34,6 +61,7 @@ document.querySelectorAll("a.dl[data-file]").forEach(function (a) {
 // does not think the setup is unsafe and stop. Windows steps for the .exe, Android steps for the .apk.
 function installHelp(file, name) {
   var apk = /\.apk$/i.test(file || "");
+  var T = nxT;                 // 02-12-2026: in the chosen language (English when not translated)
   var steps = apk ? [
     ["Chrome says “File might be harmful”", "Tap <b>Download anyway</b>. Chrome says this for every app that is not from the Play Store."],
     ["“Not allowed to install unknown apps”", "Tap <b>Settings</b> → turn on <b>Allow from this source</b> → go back → tap <b>Install</b>."],
@@ -49,13 +77,14 @@ function installHelp(file, name) {
   box.className = "zoom ibox";
   box.innerHTML = '<div class="ib-card" role="dialog" aria-modal="true" aria-labelledby="ib-t">'
     + '<button type="button" class="ib-x" aria-label="Close">×</button>'
-    + '<p class="ib-ok">✅ Your download of <b></b> has started</p>'
-    + '<h3 id="ib-t">' + (apk ? "Installing on your Android phone" : "Installing on your Windows PC") + '</h3>'
-    + '<p class="ib-why">NEXTACH ' + (apk ? "apps are" : "software is") + ' new, so ' + (apk ? "Android" : "Windows")
-    + ' may show a warning. <b>This is normal and safe</b> - the file comes straight from our official site nextach.in. Here is what to tap:</p>'
-    + '<ol class="ib-steps">' + steps.map(function (s) { return "<li><b>" + s[0] + "</b><span>" + s[1] + "</span></li>"; }).join("") + "</ol>"
-    + '<p class="ib-safe">🔒 Download NEXTACH only from <b>nextach.in</b> or from our WhatsApp. Stuck at any step? We help you install it.</p>'
-    + '<div class="ib-act"><a class="btn btn-wa ib-wa">WhatsApp us for help</a><button type="button" class="btn btn-main ib-close">OK, got it</button></div></div>';
+    + '<p class="ib-ok">' + T("✅ Your download of <b></b> has started") + '</p>'
+    + '<h3 id="ib-t">' + T(apk ? "Installing on your Android phone" : "Installing on your Windows PC") + '</h3>'
+    + '<p class="ib-why">' + T(apk ? "NEXTACH apps are new, so Android may show a warning. <b>This is normal and safe</b> - the file comes straight from our official site nextach.in. Here is what to tap:"
+                                  : "NEXTACH software is new, so Windows may show a warning. <b>This is normal and safe</b> - the file comes straight from our official site nextach.in. Here is what to tap:") + '</p>'
+    + '<ol class="ib-steps">' + steps.map(function (s) { return "<li><b>" + T(s[0]) + "</b><span>" + T(s[1]) + "</span></li>"; }).join("") + "</ol>"
+    + '<p class="ib-safe">' + T("🔒 Download NEXTACH only from <b>nextach.in</b> or from our WhatsApp. Stuck at any step? We help you install it.") + '</p>'
+    + '<div class="ib-act"><a class="btn btn-wa ib-wa">' + T("WhatsApp us for help") + '</a><button type="button" class="btn btn-main ib-close">' + T("OK, got it") + '</button></div></div>';
+  box.querySelector(".ib-x").setAttribute("aria-label", T("Close"));
   box.querySelector(".ib-ok b").textContent = name;
   var wa = box.querySelector(".ib-wa");
   wa.href = waLink("Hello NEXTACH, I need help installing " + name + " (" + (file || "") + ").");
@@ -101,7 +130,7 @@ document.querySelectorAll(".p-tour").forEach(function (tour) {
       tabs.forEach(function (t) { t.classList.toggle("on", t === b); t.setAttribute("aria-selected", t === b); });
       img.src = b.getAttribute("data-img");
       img.alt = name + " " + b.lastChild.textContent + " screen with demonstration data";
-      tour.querySelector(".tour-n").textContent = "Screen " + ("0" + (k + 1)).slice(-2);
+      tour.querySelector(".tour-n").textContent = nxT("Screen " + ("0" + (k + 1)).slice(-2));
       tour.querySelector(".tour-t").textContent = b.getAttribute("data-t");
       tour.querySelector(".tour-d").textContent = b.getAttribute("data-d");
     });
@@ -129,11 +158,12 @@ var DEV_WA = "919109955733";   // 27-11-2026: NEXTACH number (requests & other c
     if (on) q.focus();
   }
   function link() {
-    var topic = panel.querySelector(".ask-topics .on").textContent;
+    var on = panel.querySelector(".ask-topics .on"), topic = on.getAttribute("data-en") || on.textContent;   // the message stays English for our team
     send.href = "https://wa.me/" + DEV_WA + "?text=" + encodeURIComponent("Hello NEXTACH, I have a question about: " + topic
       + (q.value.trim() ? "\n\n" + q.value.trim() : "") + "\n\nName: \nCity: ");
   }
   topics.forEach(function (t) {
+    t.setAttribute("data-en", t.textContent);
     t.addEventListener("click", function () { topics.forEach(function (x) { x.classList.toggle("on", x === t); }); link(); });
   });
   q.addEventListener("input", link);
@@ -189,4 +219,81 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
   apply();
+});
+// 02-12-2026 Language selector in the menu bar; the choice is kept (localStorage) and ?lang=hi / ar / sw opens a language
+document.addEventListener("DOMContentLoaded", function () {
+  var root = document.documentElement, title0 = document.title;
+  var ATTRS = ["title", "alt", "aria-label", "placeholder", "data-t", "data-d"];
+  // texts that site.js itself writes (tour caption) are made again after a switch, not translated in place
+  var SKIP = "script,style,pre,svg,noscript,textarea,select,.nx-lang,.tour-n,.tour-t,.tour-d";
+  var ver = ((document.querySelector('script[src^="site.js"]') || {}).src || "").split("?v=")[1] || "";
+
+  function apply() {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) {
+      if (n.parentElement && n.parentElement.closest(SKIP)) continue;
+      if (n.nxEn == null) { if (!/[A-Za-z]/.test(n.nodeValue)) continue; n.nxEn = n.nodeValue; }
+      var v = nxT(n.nxEn);
+      if (n.nodeValue !== v) n.nodeValue = v;
+    }
+    document.body.querySelectorAll("[" + ATTRS.join("],[") + "]").forEach(function (el) {
+      if (el.closest(".nx-lang")) return;
+      var en = el.nxEn || (el.nxEn = {});
+      ATTRS.forEach(function (a) {
+        if (!el.hasAttribute(a)) return;
+        if (!(a in en)) en[a] = el.getAttribute(a);
+        el.setAttribute(a, nxT(en[a]));
+      });
+    });
+    document.title = nxT(title0);
+    document.querySelectorAll(".p-tour .tour-tabs button.on").forEach(function (b) { b.click(); });   // caption of the open screen
+    var pb = document.querySelector('.pst-row[data-k="l"] button[data-v="' + nxLang + '"]');   // posters in the same language
+    if (pb) pb.click();
+  }
+
+  function font(l) {
+    if (l === "hi" && !document.getElementById("nx-font-hi")) {
+      var f = document.createElement("link");
+      f.id = "nx-font-hi"; f.rel = "stylesheet";
+      f.href = "https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap";
+      document.head.appendChild(f);
+    }
+  }
+
+  function done(l, d) {
+    nxLang = l; nxDict = d || {};
+    root.lang = l;
+    if (l === "ar") root.dir = "rtl"; else root.removeAttribute("dir");
+    sel.value = l;
+    box.querySelector(".nx-code").textContent = { en: "EN", hi: "हिं", ar: "ع", sw: "SW" }[l];   // shown on phones
+    apply();
+    root.classList.remove("i18n-wait");
+  }
+
+  function set(l, keep) {
+    if (!NX_LANGS.some(function (x) { return x[0] === l; })) l = "en";
+    if (keep) try { localStorage.setItem("nx_lang", l); } catch (e) {}
+    font(l);
+    if (l === "en") return done("en");
+    if (nxCache[l]) return done(l, nxCache[l]);
+    fetch("i18n_" + l + ".json" + (ver ? "?v=" + ver : ""))
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (raw) { nxCache[l] = nxPrep(raw); done(l, nxCache[l]); })
+      .catch(function () { done("en"); });          // no dictionary: the page simply stays English
+  }
+
+  // the selector: 🌐 + a small drop-down at the start of the menu (shown on phones too)
+  var box = document.createElement("label");
+  box.className = "nx-lang";
+  box.innerHTML = '<span aria-hidden="true">🌐</span><b class="nx-code" aria-hidden="true">EN</b><select aria-label="Language / भाषा / اللغة / Lugha"></select>';
+  var sel = box.querySelector("select");
+  NX_LANGS.forEach(function (x) { var o = document.createElement("option"); o.value = x[0]; o.textContent = x[1]; o.lang = x[0]; sel.appendChild(o); });
+  sel.addEventListener("change", function () { set(sel.value, true); });
+  var links = document.querySelector(".nav .links");
+  if (links) links.insertBefore(box, links.firstChild);
+
+  var m = location.search.match(/[?&]lang=(en|hi|ar|sw)\b/), saved = null;
+  try { saved = localStorage.getItem("nx_lang"); } catch (e) {}
+  var start = m ? m[1] : saved || "en";
+  if (start !== "en") set(start, !!m); else sel.value = "en";
 });
