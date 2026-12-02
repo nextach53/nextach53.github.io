@@ -1,6 +1,6 @@
 // NEXTACH website: WhatsApp buttons (Customer Care) and the scroll animation.
 // Change the WhatsApp number here only.
-var WA = "919109955733";
+var WA = "919179172153";
 
 function waLink(text) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text); }
 function external(a) { a.target = "_blank"; a.rel = "noopener"; }
@@ -118,7 +118,7 @@ document.querySelectorAll(".p-tour").forEach(function (tour) {
 });
 
 // 14-11-2026: "Ask us" panel - the question goes to the developer's WhatsApp (DEV_WA), not Customer Care
-var DEV_WA = "919179172153";   // 27-11-2026: NEXTACH number (requests & other communication)
+var DEV_WA = "919109955733";   // 27-11-2026: NEXTACH number (requests & other communication)
 (function () {
   var panel = document.getElementById("ask-panel"), btn = document.querySelector(".ask-btn");
   if (!panel) return;
