@@ -1,24 +1,24 @@
 {
  "bundle": {
   "BOOK": {
-   "branches": 0,
-   "code": "NX-SUPP",
-   "users": 0
+   "branches": 3,
+   "code": "NX-PRDV",
+   "users": 5
   },
   "DORMA": {
-   "branches": 0,
-   "code": "NX-SUPP",
-   "users": 0
+   "branches": 3,
+   "code": "NX-PRDV",
+   "users": 5
   },
   "FEE": {
-   "branches": 0,
-   "code": "NX-SUPP",
-   "users": 0
+   "branches": 3,
+   "code": "NX-PRDV",
+   "users": 5
   },
   "PUNCH": {
-   "code": "NX-SUPP",
-   "employees": 0,
-   "users": 0
+   "code": "NX-PNDV",
+   "employees": 5,
+   "users": 3
   }
  },
  "gst_rate": 18,
@@ -116,11 +116,11 @@
   },
   {
    "code": "NX-PRDV",
-   "details": "Support + 5 Users + 2 Branches",
+   "details": "Support + 5 Users + 3 Branches",
    "discount": 0,
    "hsn": "997331",
-   "offer": 1999,
-   "price": 1999,
+   "offer": 2499,
+   "price": 2499,
    "validity": "1 Year"
   },
   {
