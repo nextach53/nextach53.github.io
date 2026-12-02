@@ -61,17 +61,8 @@
    "validity": "Lifetime (One Time)"
   },
   {
-   "code": "NX-SUPP",
-   "details": "NEXTACH Support",
-   "discount": 0,
-   "hsn": "997331",
-   "offer": 999,
-   "price": 999,
-   "validity": "1 Year"
-  },
-  {
    "code": "NX-USER",
-   "details": "Users (3 Nos)",
+   "details": "Add. Users (3 Nos)",
    "discount": 0,
    "hsn": "997331",
    "offer": 499,
@@ -80,16 +71,16 @@
   },
   {
    "code": "NX-COMP",
-   "details": "Company / Branch (3 Companies & Unlimited Storage Locations)",
+   "details": "Add. Company / Branches (1 Nos)",
    "discount": 0,
    "hsn": "997331",
-   "offer": 999,
-   "price": 999,
+   "offer": 499,
+   "price": 499,
    "validity": "1 Year"
   },
   {
    "code": "NX-EMP",
-   "details": "Employee (5 Nos - PUNCH)",
+   "details": "Add. Employee (5 Nos)",
    "discount": 0,
    "hsn": "997331",
    "offer": 499,
@@ -116,12 +107,48 @@
   },
   {
    "code": "NX-APPO",
-   "details": "Student & Faculty App (FEE) - one-time setup",
+   "details": "Student & Faculty App (FEE)",
    "discount": 0,
    "hsn": "997331",
    "offer": 4999,
    "price": 4999,
    "validity": "Lifetime (One Time)"
+  },
+  {
+   "code": "NX-BKDV",
+   "details": "Support + 3 Companies + 5 Users + Unlimited Storage Location",
+   "discount": 0,
+   "hsn": "997331",
+   "offer": 1499,
+   "price": 1499,
+   "validity": "1 Year"
+  },
+  {
+   "code": "NX-FEDV",
+   "details": "Support + 3 Branches + 5 Users",
+   "discount": 0,
+   "hsn": "997331",
+   "offer": 999,
+   "price": 999,
+   "validity": "1 Year"
+  },
+  {
+   "code": "NX-DRDV",
+   "details": "Support + 3 Branches + 5 Users",
+   "discount": 0,
+   "hsn": "997331",
+   "offer": 999,
+   "price": 999,
+   "validity": "1 Year"
+  },
+  {
+   "code": "NX-PNDV",
+   "details": "Support + 5 Users + 5 Employees",
+   "discount": 0,
+   "hsn": "997331",
+   "offer": 999,
+   "price": 999,
+   "validity": "1 Year"
   }
  ],
  "seller": {
