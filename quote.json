@@ -5,6 +5,11 @@
    "code": "NX-PRDV",
    "users": 5
   },
+  "DOCTOR": {
+   "code": "NX-DRDV",
+   "employees": 1,
+   "users": 3
+  },
   "DORMA": {
    "branches": 3,
    "code": "NX-PRDV",
@@ -130,6 +135,33 @@
    "hsn": "997331",
    "offer": 1499,
    "price": 1499,
+   "validity": "1 Year"
+  },
+  {
+   "code": "NX-DOCTOR",
+   "details": "DOCTOR - Appointments & Fee Management",
+   "discount": 0,
+   "hsn": "997331",
+   "offer": 4999,
+   "price": 4999,
+   "validity": "Lifetime (One Time)"
+  },
+  {
+   "code": "NX-PRDR",
+   "details": "Support + 3 Users + 1 Doctor",
+   "discount": 0,
+   "hsn": "997331",
+   "offer": 1499,
+   "price": 1499,
+   "validity": "1 Year"
+  },
+  {
+   "code": "NX-DOC",
+   "details": "Add. Doctor",
+   "discount": 0,
+   "hsn": "997331",
+   "offer": 499,
+   "price": 499,
    "validity": "1 Year"
   }
  ],
