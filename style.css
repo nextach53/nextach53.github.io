@@ -694,3 +694,6 @@ html[dir="rtl"] .p-plan { border-left: 1px solid var(--line); border-right: 4px 
 html[dir="rtl"] .ask { right: auto; left: 18px; align-items: flex-start; }
 html[dir="rtl"] .zoom span { right: auto; left: 20px; }
 html[lang] body pre { font-family: Consolas, "Courier New", monospace; }
+
+/* 04-12-2026: NEXTACH DOCTOR stays hidden until publish.py finds its APK + tour (data-launch) */
+[data-launch][hidden] { display: none !important; }
