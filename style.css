@@ -215,7 +215,7 @@ code { background: var(--bg2); padding: 1px 6px; border-radius: 5px; font-size: 
 
 /* ---------- businesses + countries (14-11-2026) ---------- */
 .biz { padding: 64px 0 56px; background: var(--bg); }
-.biz-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 34px; }
+.biz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 34px; }   /* 04-12-2026: one tile per product */
 .biz-card { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 22px;
   text-decoration: none; color: inherit; transition: transform .2s, box-shadow .2s, border-color .2s; }
 .biz-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--gold); }
@@ -600,6 +600,8 @@ code { background: var(--bg2); padding: 1px 6px; border-radius: 5px; font-size: 
 .h2-art figcaption { position: absolute; left: 8px; top: 8px; background: var(--navy); color: var(--gold2); font: 700 11px Poppins, sans-serif;
   letter-spacing: 1px; padding: 3px 9px; border-radius: 20px; box-shadow: 0 4px 10px rgba(0,0,0,.3); }
 .h2-phone figcaption { left: 50%; transform: translateX(-50%); top: auto; bottom: 8px; }
+/* 04-12-2026: NEXTACH DOCTOR phone - in front on the left, tilted the other way */
+.h2-phone.p-doctor { right: auto; left: -2%; top: 175px; width: 21%; z-index: 4; transform: rotate(-4deg); }
 .h2-feat-wrap { position: relative; margin-top: 30px; }
 .h2-tag { text-align: center; font: 700 20px Poppins, sans-serif; color: #fff; margin: 0 0 14px; }
 .h2-tag span { color: var(--gold2); }
@@ -612,7 +614,7 @@ code { background: var(--bg2); padding: 1px 6px; border-radius: 5px; font-size: 
 @media (max-width: 1000px) { .h2-feats { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 900px) { .hero2 .hero-in { grid-template-columns: 1fr; } .h2-art { height: 340px; } }
 @media (max-width: 560px) { .h2-prods { grid-template-columns: 1fr; } .h2-feats { grid-template-columns: 1fr 1fr; } .h2-art { height: 310px; }
-  .s-fee { top: 48px; } .s-book { top: 128px; } .h2-phone { top: 92px; } .h2-art figcaption { font-size: 10px; padding: 2px 7px; }
+  .s-fee { top: 48px; } .s-book { top: 128px; } .h2-phone { top: 92px; } .h2-phone.p-doctor { top: 140px; } .h2-art figcaption { font-size: 10px; padding: 2px 7px; }
   .h2-tag { font-size: 17px; } }
 
 /* ---------- 26-11-2026 price box in every product section (filled from the Price List by sa\publish.py) ---------- */
