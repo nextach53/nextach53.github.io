@@ -14,14 +14,22 @@
   // product -> its requirement fields (key, label, default, min, max)
   var PRODUCTS = [
     { p: "BOOK", name: "NEXTACH BOOK", what: "Accounts, billing, GST & stock", img: "product_book.png",
-      fields: [["branches", "Companies / branches", 3, 1, 100], ["users", "Users (including Admin)", 5, 1, 500]] },   // 29-11-2026: locations unlimited
+      fields: [["branches", "Companies / branches", 3, 1, 1000000000], ["users", "Users (including Admin)", 5, 1, 1000000000]] },   // 29-11-2026: locations unlimited; 04-12-2026: no maximum
     { p: "PUNCH", name: "NEXTACH PUNCH", what: "Staff attendance & payroll (Android)", img: "product_punch.png",
-      fields: [["users", "Users (including Admin)", 3, 1, 500], ["employees", "Employees", 5, 1, 10000]] },
+      fields: [["users", "Users (including Admin)", 3, 1, 1000000000], ["employees", "Employees", 5, 1, 1000000000]] },
     { p: "FEE", name: "NEXTACH FEE", what: "Coaching & tutorial institutes", img: "product_fee.png",
-      fields: [["branches", "Branches", 3, 1, 100], ["users", "Users (including Admin)", 5, 1, 500]] },
+      fields: [["branches", "Branches", 3, 1, 1000000000], ["users", "Users (including Admin)", 5, 1, 1000000000]] },
     { p: "DORMA", name: "NEXTACH DORMA", what: "Hostels & PGs", img: "product_dorma.png",
-      fields: [["branches", "Branches / hostels", 3, 1, 100], ["users", "Users (including Admin)", 5, 1, 500]] }
+      fields: [["branches", "Branches / hostels", 3, 1, 1000000000], ["users", "Users (including Admin)", 5, 1, 1000000000]] },
+    // 04-12-2026 NEXTACH DOCTOR - offered once NX-DOCTOR is in the Price List (quote.json); "employees" = doctors
+    { p: "DOCTOR", name: "NEXTACH DOCTOR", what: "Clinics: WhatsApp booking, tokens & fees (Android)", img: "product_doctor.png", needsPrice: true,
+      fields: [["users", "Users (including Admin)", 3, 1, 1000000000], ["employees", "Doctors", 1, 1, 1000000000]] }
   ];
+  function offered(d) { return !d.needsPrice || !!PRICE["NX-" + d.p]; }
+  // 04-12-2026 Products -> Default Values (quote.json "bundle"): the first numbers of every product
+  function useBundle() {
+    PRODUCTS.forEach(function (d) { var b = BUNDLE[d.p]; if (!b) return; d.fields.forEach(function (f) { if (b[f[0]] != null) f[2] = b[f[0]]; }); });
+  }
   // 29-11-2026 (owner): NEXTACH Support includes nothing - every company / branch and user is charged, + Web Services;
   // stock locations unlimited. quote.json "bundle" (sa_app ACCESS_BUNDLE) wins over this fallback.
   // 02-12-2026 (owner): support WITH default values - BOOK / FEE / DORMA NX-PRDV (5 users + 3 branches), PUNCH NX-PNDV
@@ -51,18 +59,18 @@
       // one-time software + its NEXTACH Support + 29-11-2026: every company / branch and user asked for; ONE Access for BOOK + PUNCH
       add("NX-" + p, 1, p === "PUNCH" && chosen.BOOK);   // 26-11-2026: with BOOK the PUNCH software is free
       add(b.code, 1);                                     // 02-12-2026: one support-with-defaults line per product
-      add("NX-USER", Math.ceil(Math.max(0, clamp(r.users, 1, 500, b.users || 1) - (b.users || 0)) / 3));   // above the default, packs of 3
-      if ("branches" in b) add("NX-COMP", Math.max(0, clamp(r.branches, 1, 100, b.branches || 1) - (b.branches || 0)));
-      if (p === "PUNCH") add("NX-EMP", Math.ceil(Math.max(0, clamp(r.employees, 1, 10000, b.employees || 5) - (b.employees || 0)) / 3));   // sets of 3
-      if (r.remote && p !== "PUNCH") add("NX-WEBS", 1);   // 27-11-2026: PUNCH - location punching is in its NEXTACH Support
+      add("NX-USER", Math.ceil(Math.max(0, clamp(r.users, 1, 1000000000, b.users || 1) - (b.users || 0)) / (b.user_set || 3)));   // above the default, in sets
+      if ("branches" in b) add("NX-COMP", Math.max(0, clamp(r.branches, 1, 1000000000, b.branches || 1) - (b.branches || 0)));
+      if ("employees" in b) add(b.unit_code || "NX-EMP", Math.ceil(Math.max(0, clamp(r.employees, 1, 1000000000, b.employees || 1) - (b.employees || 0)) / (b.unit_set || 1)));   // employees (PUNCH) / doctors (DOCTOR)
+      if (r.remote && p !== "PUNCH" && p !== "DOCTOR") add("NX-WEBS", 1);   // 27-11-2026: PUNCH - location punching is in its NEXTACH Support
       if (r.apps && p === "FEE" && appsPriced()) add("NX-FEFA", 1);   // 02-12-2026: FEE Student & Faculty App - one-time
     });
     return out;
   }
 
   function drawProducts() {
-    $("q-prods").innerHTML = PRODUCTS.map(function (d) {
-      return '<label class="q-prod"><input type="checkbox" value="' + d.p + '"><img src="' + d.img + '" alt=""><span><b>' + d.name +
+    $("q-prods").innerHTML = PRODUCTS.filter(offered).map(function (d) {
+      return '<label class="q-prod' + (chosen[d.p] ? " on" : "") + '"><input type="checkbox" value="' + d.p + '"' + (chosen[d.p] ? " checked" : "") + '><img src="' + d.img + '" alt=""><span><b>' + d.name +
         "</b><small>" + d.what + "</small></span></label>";
     }).join("");
     $("q-prods").querySelectorAll("input").forEach(function (cb) {
@@ -70,7 +78,7 @@
     });
     var ref = (location.search.match(/[?&]ref=([A-Za-z0-9-]{4,20})/) || [])[1];    // quote.html?ref=NX-AB12CD fills the referral code
     if (ref) form.ref_code.value = ref.toUpperCase();
-    var want = (location.hash.match(/(book|punch|fee|dorma)/gi) || []);           // quote.html#book+punch preselects
+    var want = (location.hash.match(/(book|punch|fee|dorma|doctor)/gi) || []);    // quote.html#book+punch preselects
     want.forEach(function (w) { var cb = $("q-prods").querySelector('input[value="' + w.toUpperCase() + '"]'); if (cb) { cb.checked = true; cb.dispatchEvent(new Event("change")); } });
   }
 
@@ -85,7 +93,8 @@
           return "<label>" + f[1] + '<input type="number" min="' + f[3] + '" max="' + f[4] + '" value="' + r[f[0]] + '" data-p="' + d.p + '" data-k="' + f[0] + '"></label>';
         }).join("") +
         // 27-11-2026: PUNCH - location punching (GPS in PUNCH Wave) is included in NEXTACH Support
-        (d.p === "PUNCH" ? '<p class="q-hint">Included: face, ID-card, Bluetooth and location (GPS) punching.</p>'
+        (d.p === "DOCTOR" ? '<p class="q-hint">Included: the WhatsApp booking bot, queue alerts and receipts on WhatsApp.</p>'
+          : d.p === "PUNCH" ? '<p class="q-hint">Included: face, ID-card, Bluetooth and location (GPS) punching.</p>'
           : '<label class="q-check"><input type="checkbox" data-p="' + d.p + '" data-k="remote"' + (r.remote ? " checked" : "") + "> " +
             "Web Services - online login (use it from a browser / mobile outside your office)</label>" +
             (d.p === "BOOK" ? '<p class="q-hint">Stock locations (godowns / shops): as many as you need, free.</p>' : "") +
@@ -161,7 +170,8 @@
   drawProducts();
   fetch("quote.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
     (d.items || []).forEach(function (it) { PRICE[it.code] = it; });
-    if (d.bundle) BUNDLE = d.bundle;
+    if (d.bundle) { BUNDLE = d.bundle; useBundle(); }
+    drawProducts();                 // 04-12-2026: products that need a price (DOCTOR) appear once quote.json is read
     if (d.home_state) HOME = d.home_state;
     if (d.gst_rate != null) GST = d.gst_rate;
     if (chosen.FEE) drawReqs();     // 30-11-2026: the Student & Faculty App tick needs the prices
