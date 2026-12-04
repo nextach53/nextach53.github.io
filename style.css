@@ -699,3 +699,10 @@ html[lang] body pre { font-family: Consolas, "Courier New", monospace; }
 
 /* 04-12-2026: NEXTACH DOCTOR stays hidden until publish.py finds its APK + tour (data-launch) */
 [data-launch][hidden] { display: none !important; }
+
+/* 04-12-2026: quote.html = requirement only (no prices) */
+.q-reqlist { list-style: none; padding: 0; margin: 0 0 14px; font-size: 14px; }
+.q-reqlist li { padding: 7px 0; border-bottom: 1px solid var(--line); }
+/* 04-12-2026: value line in place of prices */
+.p-value { margin: 14px 0 4px; padding: 10px 14px; border-left: 4px solid #f5b521; background: rgba(245,181,33,.10); border-radius: 10px; font-size: 15px; line-height: 1.5; }
+.p-value b { color: inherit; }
