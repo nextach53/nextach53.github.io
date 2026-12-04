@@ -3,26 +3,42 @@
   "BOOK": {
    "branches": 3,
    "code": "NX-PRDV",
+   "trial_days": 15,
+   "user_set": 3,
    "users": 5
   },
   "DOCTOR": {
    "code": "NX-DRDV",
    "employees": 1,
+   "trial_days": 15,
+   "unit_code": "NX-ADDR",
+   "unit_label": "Doctors",
+   "unit_set": 1,
+   "user_set": 3,
    "users": 3
   },
   "DORMA": {
    "branches": 3,
    "code": "NX-PRDV",
+   "trial_days": 15,
+   "user_set": 3,
    "users": 5
   },
   "FEE": {
    "branches": 3,
    "code": "NX-PRDV",
+   "trial_days": 15,
+   "user_set": 3,
    "users": 5
   },
   "PUNCH": {
    "code": "NX-PNDV",
    "employees": 5,
+   "trial_days": 15,
+   "unit_code": "NX-EMP",
+   "unit_label": "Employees",
+   "unit_set": 3,
+   "user_set": 3,
    "users": 3
   }
  },
@@ -151,8 +167,8 @@
    "details": "Support + 3 Users + 1 Doctor",
    "discount": 0,
    "hsn": "997331",
-   "offer": 1499,
-   "price": 1499,
+   "offer": 2999,
+   "price": 2999,
    "validity": "1 Year"
   },
   {
@@ -160,8 +176,8 @@
    "details": "Add. Doctor",
    "discount": 0,
    "hsn": "997331",
-   "offer": 499,
-   "price": 499,
+   "offer": 999,
+   "price": 999,
    "validity": "1 Year"
   }
  ],
