@@ -8,10 +8,10 @@
    "users": 5
   },
   "DOCTOR": {
-   "code": "NX-DRDV",
+   "code": "NX-PRDR",
    "employees": 1,
    "trial_days": 15,
-   "unit_code": "NX-ADDR",
+   "unit_code": "NX-DOC",
    "unit_label": "Doctors",
    "unit_set": 1,
    "user_set": 3,
