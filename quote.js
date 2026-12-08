@@ -12,16 +12,20 @@
   // product -> its requirement fields (key, label, default, min, max)
   var PRODUCTS = [
     { p: "BOOK", name: "NEXTACH BOOK", what: "Accounts, billing, GST & stock", img: "product_book.png",
-      fields: [["branches", "Companies / branches", 3, 1, 1000000000], ["users", "Users (including Admin)", 5, 1, 1000000000]] },
+      fields: [["branches", "Companies / branches", 1, 1, 1000000000], ["users", "Users (including Admin)", 3, 1, 1000000000]] },
     { p: "PUNCH", name: "NEXTACH PUNCH", what: "Staff attendance & payroll (Android)", img: "product_punch.png",
-      fields: [["users", "Users (including Admin)", 3, 1, 1000000000], ["employees", "Employees", 5, 1, 1000000000]] },
+      fields: [["users", "Users (including Admin)", 3, 1, 1000000000], ["employees", "Employees", 3, 1, 1000000000]] },
     { p: "FEE", name: "NEXTACH FEE", what: "Coaching & tutorial institutes", img: "product_fee.png",
-      fields: [["branches", "Branches", 3, 1, 1000000000], ["users", "Users (including Admin)", 5, 1, 1000000000]] },
+      fields: [["branches", "Branches", 1, 1, 1000000000], ["users", "Users (including Admin)", 3, 1, 1000000000]] },
     { p: "DORMA", name: "NEXTACH DORMA", what: "Hostels & PGs", img: "product_dorma.png",
-      fields: [["branches", "Branches / hostels", 3, 1, 1000000000], ["users", "Users (including Admin)", 5, 1, 1000000000]] },
+      fields: [["branches", "Branches / hostels", 1, 1, 1000000000], ["users", "Users (including Admin)", 3, 1, 1000000000]] },
     { p: "DOCTOR", name: "NEXTACH DOCTOR", what: "Clinics: WhatsApp booking, tokens & fees (Android)", img: "product_doctor.png",
-      fields: [["users", "Users (including Admin)", 3, 1, 1000000000], ["employees", "Doctors", 1, 1, 1000000000]] }
+      fields: [["users", "Users (including Admin)", 3, 1, 1000000000], ["employees", "Doctors", 1, 1, 1000000000]] },
+    // 08-12-2026 NEXTACH DRIVE: listed only when asked for (quote.html#drive) until it is on the website - then remove "soon"
+    { p: "DRIVE", name: "NEXTACH DRIVE", what: "Travel agents: bookings, drivers & fares (Android)", img: "product_drive.png", soon: true,
+      fields: [["users", "Users (including Admin)", 3, 1, 1000000000], ["employees", "Vehicles", 3, 1, 1000000000]] }
   ];
+  if (!/drive/i.test(location.hash)) PRODUCTS = PRODUCTS.filter(function (d) { return !d.soon; });
   var chosen = {}, req = {};
   var $ = function (id) { return document.getElementById(id); };
   var form = $("q-form");
@@ -37,7 +41,7 @@
     });
     var ref = (location.search.match(/[?&]ref=([A-Za-z0-9-]{4,20})/) || [])[1];    // quote.html?ref=NX-AB12CD fills the referral code
     if (ref) form.ref_code.value = ref.toUpperCase();
-    var want = (location.hash.match(/(book|punch|fee|dorma|doctor)/gi) || []);    // quote.html#book+punch preselects
+    var want = (location.hash.match(/(book|punch|fee|dorma|doctor|drive)/gi) || []);    // quote.html#book+punch preselects
     want.forEach(function (w) { var cb = $("q-prods").querySelector('input[value="' + w.toUpperCase() + '"]'); if (cb) { cb.checked = true; cb.dispatchEvent(new Event("change")); } });
   }
 
@@ -50,6 +54,7 @@
           return "<label>" + f[1] + '<input type="number" min="' + f[3] + '" max="' + f[4] + '" value="' + r[f[0]] + '" data-p="' + d.p + '" data-k="' + f[0] + '"></label>';
         }).join("") +
         (d.p === "DOCTOR" ? '<p class="q-hint">Included: the WhatsApp booking bot, queue alerts and receipts on WhatsApp.</p>'
+          : d.p === "DRIVE" ? '<p class="q-hint">Included: the booking link, driver offers on WhatsApp, quotes, receipts and invoices on WhatsApp. Drivers are not counted.</p>'
           : d.p === "PUNCH" ? '<p class="q-hint">Included: face, ID-card, Bluetooth and location (GPS) punching.</p>'
           : '<label class="q-check"><input type="checkbox" data-p="' + d.p + '" data-k="remote"' + (r.remote ? " checked" : "") + "> " +
             "Web Services - online login (use it from a browser / mobile outside your office)</label>" +
@@ -65,7 +70,7 @@
   function lineOf(d) {
     var r = req[d.p] || {};
     return d.fields.map(function (x) { return x[1].split(" (")[0] + ": " + r[x[0]]; }).join(", ") +
-      (r.remote && d.p !== "PUNCH" && d.p !== "DOCTOR" ? ", Web Services" : "") + (r.apps && d.p === "FEE" ? ", Student & Faculty App" : "");
+      (r.remote && d.p !== "PUNCH" && d.p !== "DOCTOR" && d.p !== "DRIVE" ? ", Web Services" : "") + (r.apps && d.p === "FEE" ? ", Student & Faculty App" : "");
   }
 
   function summary() {
@@ -102,8 +107,8 @@
       .then(function (x) {
         btn.disabled = false;
         if (!x.ok) return msg(esc(x.d.error || "Sorry, something went wrong.") + ' <a href="' + waFallback() + '" target="_blank" rel="noopener">Send your requirement on WhatsApp instead</a>.');
-        msg("✅ <b>Thank you!</b> We have your requirement (reference <b>" + esc(x.d.no) + "</b>). We will prepare your quotation and send it to WhatsApp <b>" +
-          esc(x.d.mobile) + "</b> - usually the same working day.", true);
+        msg("✅ <b>Thank you!</b> Your quotation <b>" + esc(x.d.no) + "</b> is being sent to WhatsApp <b>" +
+          esc(x.d.mobile) + "</b> as a PDF in a few minutes.", true);   // 08-12-2026: SA makes the priced PDF (no prices on this page)
       })
       .catch(function () {
         btn.disabled = false;
