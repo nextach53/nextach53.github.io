@@ -13,17 +13,17 @@
   var PRODUCTS = [
     { p: "BOOK", name: "NEXTACH BOOK", what: "Accounts, billing, GST & stock", img: "product_book.png",
       fields: [["branches", "Companies / branches", 1, 1, 1000000000], ["users", "Users (including Admin)", 3, 1, 1000000000]] },
-    { p: "PUNCH", name: "NEXTACH PUNCH", what: "Staff attendance & payroll (Android)", img: "product_punch.png",
-      fields: [["users", "Users (including Admin)", 3, 1, 1000000000], ["employees", "Employees", 3, 1, 1000000000]] },
-    { p: "FEE", name: "NEXTACH FEE", what: "Coaching & tutorial institutes", img: "product_fee.png",
-      fields: [["branches", "Branches", 1, 1, 1000000000], ["users", "Users (including Admin)", 3, 1, 1000000000]] },
-    { p: "DORMA", name: "NEXTACH DORMA", what: "Hostels & PGs", img: "product_dorma.png",
-      fields: [["branches", "Branches / hostels", 1, 1, 1000000000], ["users", "Users (including Admin)", 3, 1, 1000000000]] },
     { p: "DOCTOR", name: "NEXTACH DOCTOR", what: "Clinics: WhatsApp booking, tokens & fees (Android)", img: "product_doctor.png",
       fields: [["users", "Users (including Admin)", 3, 1, 1000000000], ["employees", "Doctors", 1, 1, 1000000000]] },
+    { p: "DORMA", name: "NEXTACH DORMA", what: "Hostels & PGs", img: "product_dorma.png",
+      fields: [["branches", "Branches / hostels", 1, 1, 1000000000], ["users", "Users (including Admin)", 3, 1, 1000000000]] },
     // 08-12-2026 NEXTACH DRIVE: listed only when asked for (quote.html#drive) until it is on the website - then remove "soon"
     { p: "DRIVE", name: "NEXTACH DRIVE", what: "Travel agents: bookings, drivers & fares (Android)", img: "product_drive.png", soon: true,
-      fields: [["users", "Users (including Admin)", 3, 1, 1000000000], ["employees", "Vehicles", 3, 1, 1000000000]] }
+      fields: [["users", "Users (including Admin)", 3, 1, 1000000000], ["employees", "Vehicles", 3, 1, 1000000000]] },
+    { p: "FEE", name: "NEXTACH FEE", what: "Coaching & tutorial institutes", img: "product_fee.png",
+      fields: [["branches", "Branches", 1, 1, 1000000000], ["users", "Users (including Admin)", 3, 1, 1000000000]] },
+    { p: "PUNCH", name: "NEXTACH PUNCH", what: "Staff attendance & payroll (Android)", img: "product_punch.png",
+      fields: [["users", "Users (including Admin)", 3, 1, 1000000000], ["employees", "Employees", 3, 1, 1000000000]] }
   ];
   if (!/drive/i.test(location.hash)) PRODUCTS = PRODUCTS.filter(function (d) { return !d.soon; });
   var chosen = {}, req = {};
@@ -41,7 +41,7 @@
     });
     var ref = (location.search.match(/[?&]ref=([A-Za-z0-9-]{4,20})/) || [])[1];    // quote.html?ref=NX-AB12CD fills the referral code
     if (ref) form.ref_code.value = ref.toUpperCase();
-    var want = (location.hash.match(/(book|punch|fee|dorma|doctor|drive)/gi) || []);    // quote.html#book+punch preselects
+    var want = (location.hash.match(/(book|doctor|dorma|drive|fee|punch)/gi) || []);    // quote.html#book+punch preselects
     want.forEach(function (w) { var cb = $("q-prods").querySelector('input[value="' + w.toUpperCase() + '"]'); if (cb) { cb.checked = true; cb.dispatchEvent(new Event("change")); } });
   }
 
