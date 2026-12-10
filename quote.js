@@ -11,6 +11,10 @@
     "Telangana", "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal", "Outside India"];
   // product -> its requirement fields (key, label, default, min, max)
   var PRODUCTS = [
+    // 11-12-2026 NEXTACH ASHIYANA: launched on the website (11-12-2026).
+    // "employees" = the number of SOCIETIES (Super Admin reads it so); 1 included, extra societies in sets of 3
+    { p: "ASHIYANA", name: "NEXTACH ASHIYANA", what: "Housing societies: maintenance bills, receipts & dues (Android)", img: "product_ashiyana.png",
+      fields: [["users", "Users (including Admin)", 3, 1, 1000000000], ["employees", "Societies", 1, 1, 1000000000]] },
     { p: "BOOK", name: "NEXTACH BOOK", what: "Accounts, billing, GST & stock", img: "product_book.png",
       fields: [["branches", "Companies / branches", 1, 1, 1000000000], ["users", "Users (including Admin)", 3, 1, 1000000000]] },
     { p: "DOCTOR", name: "NEXTACH DOCTOR", what: "Clinics: WhatsApp booking, tokens & fees (Android)", img: "product_doctor.png",
@@ -19,13 +23,14 @@
       fields: [["branches", "Branches / hostels", 1, 1, 1000000000], ["users", "Users (including Admin)", 3, 1, 1000000000]] },
     // 08-12-2026 NEXTACH DRIVE: listed only when asked for (quote.html#drive) until it is on the website - then remove "soon"
     { p: "DRIVE", name: "NEXTACH DRIVE", what: "Travel agents: bookings, drivers & fares (Android)", img: "product_drive.png", soon: true,
-      fields: [["users", "Users (including Admin)", 3, 1, 1000000000], ["employees", "Vehicles", 3, 1, 1000000000]] },
+      fields: [["users", "Users (including Admin)", 3, 1, 1000000000]] },     // 10-12-2026 (owner): vehicles unlimited + free
     { p: "FEE", name: "NEXTACH FEE", what: "Coaching & tutorial institutes", img: "product_fee.png",
       fields: [["branches", "Branches", 1, 1, 1000000000], ["users", "Users (including Admin)", 3, 1, 1000000000]] },
     { p: "PUNCH", name: "NEXTACH PUNCH", what: "Staff attendance & payroll (Android)", img: "product_punch.png",
       fields: [["users", "Users (including Admin)", 3, 1, 1000000000], ["employees", "Employees", 3, 1, 1000000000]] }
   ];
-  if (!/drive/i.test(location.hash)) PRODUCTS = PRODUCTS.filter(function (d) { return !d.soon; });
+  // a product not out yet ("soon") is listed only when the link asks for it (quote.html#drive, #ashiyana)
+  PRODUCTS = PRODUCTS.filter(function (d) { return !d.soon || new RegExp(d.p, "i").test(location.hash); });
   var chosen = {}, req = {};
   var $ = function (id) { return document.getElementById(id); };
   var form = $("q-form");
@@ -41,7 +46,7 @@
     });
     var ref = (location.search.match(/[?&]ref=([A-Za-z0-9-]{4,20})/) || [])[1];    // quote.html?ref=NX-AB12CD fills the referral code
     if (ref) form.ref_code.value = ref.toUpperCase();
-    var want = (location.hash.match(/(book|doctor|dorma|drive|fee|punch)/gi) || []);    // quote.html#book+punch preselects
+    var want = (location.hash.match(/(ashiyana|book|doctor|dorma|drive|fee|punch)/gi) || []);    // quote.html#book+punch preselects
     want.forEach(function (w) { var cb = $("q-prods").querySelector('input[value="' + w.toUpperCase() + '"]'); if (cb) { cb.checked = true; cb.dispatchEvent(new Event("change")); } });
   }
 
@@ -53,7 +58,8 @@
           if (r[f[0]] == null) r[f[0]] = f[2];
           return "<label>" + f[1] + '<input type="number" min="' + f[3] + '" max="' + f[4] + '" value="' + r[f[0]] + '" data-p="' + d.p + '" data-k="' + f[0] + '"></label>';
         }).join("") +
-        (d.p === "DOCTOR" ? '<p class="q-hint">Included: the WhatsApp booking bot, queue alerts and receipts on WhatsApp.</p>'
+        (d.p === "ASHIYANA" ? '<p class="q-hint">Included: 1 Admin + 2 Users and 1 society with any number of wings and flats; bills, receipts and reminders on WhatsApp.</p>'
+          : d.p === "DOCTOR" ? '<p class="q-hint">Included: the WhatsApp booking bot, queue alerts and receipts on WhatsApp.</p>'
           : d.p === "DRIVE" ? '<p class="q-hint">Included: the booking link, driver offers on WhatsApp, quotes, receipts and invoices on WhatsApp. Drivers are not counted.</p>'
           : d.p === "PUNCH" ? '<p class="q-hint">Included: face, ID-card, Bluetooth and location (GPS) punching.</p>'
           : '<label class="q-check"><input type="checkbox" data-p="' + d.p + '" data-k="remote"' + (r.remote ? " checked" : "") + "> " +
@@ -70,7 +76,7 @@
   function lineOf(d) {
     var r = req[d.p] || {};
     return d.fields.map(function (x) { return x[1].split(" (")[0] + ": " + r[x[0]]; }).join(", ") +
-      (r.remote && d.p !== "PUNCH" && d.p !== "DOCTOR" && d.p !== "DRIVE" ? ", Web Services" : "") + (r.apps && d.p === "FEE" ? ", Student & Faculty App" : "");
+      (r.remote && d.p !== "PUNCH" && d.p !== "DOCTOR" && d.p !== "DRIVE" && d.p !== "ASHIYANA" ? ", Web Services" : "") + (r.apps && d.p === "FEE" ? ", Student & Faculty App" : "");
   }
 
   function summary() {
