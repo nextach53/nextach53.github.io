@@ -7,10 +7,10 @@
    "version": "1.0.5"
   },
   "DOCTOR": {
-   "built": "2026-12-09T22:21:30",
-   "code": 32,
+   "built": "2026-12-10T13:11:26",
+   "code": 34,
    "file": "NEXTACH_DOCTOR_V1.0.5.apk",
-   "updated": "2026-12-09T22:21:18",
+   "updated": "2026-12-10T13:11:19",
    "version": "1.0.5"
   },
   "DORMA": {
@@ -20,10 +20,10 @@
    "version": "1.0.5"
   },
   "DRIVE": {
-   "built": "2026-12-09T22:30:58",
-   "code": 12,
+   "built": "2026-12-10T13:19:26",
+   "code": 14,
    "file": "NEXTACH_DRIVE_V1.0.5.apk",
-   "updated": "2026-12-09T22:30:35",
+   "updated": "2026-12-10T13:19:13",
    "version": "1.0.5"
   },
   "FEE": {
@@ -33,17 +33,17 @@
    "version": "1.0.5"
   },
   "PUNCH": {
-   "built": "2026-12-09T22:46:24",
-   "code": 73,
+   "built": "2026-12-10T13:32:20",
+   "code": 74,
    "file": "NEXTACH_PUNCH_V1.0.5.apk",
-   "updated": "2026-12-09T22:43:20",
+   "updated": "2026-12-10T13:30:31",
    "version": "1.0.5"
   },
   "PUNCH_WAVE": {
-   "built": "2026-12-09T22:46:25",
-   "code": 50,
+   "built": "2026-12-10T13:32:22",
+   "code": 51,
    "file": "NEXTACH_PUNCH_WAVE_V1.0.5.apk",
-   "updated": "2026-12-09T22:46:15",
+   "updated": "2026-12-10T13:32:14",
    "version": "1.0.5"
   }
  }
