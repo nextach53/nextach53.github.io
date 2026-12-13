@@ -43,6 +43,11 @@ document.querySelectorAll("[data-product]").forEach(function (box) {
 
 // Download buttons: the setup / APK in the GitHub release "installers" (file name kept up to date by Super Admin -> Publish)
 var DL = "https://github.com/nextach53/nextach53.github.io/releases/download/installers/";
+// 13-12-2026: the product tiles' small Download buttons take the file name from the product's own section (kept up to date by Publish)
+document.querySelectorAll("a[data-dl-of]").forEach(function (a) {
+  var src = document.querySelector('section[data-product="NEXTACH ' + a.getAttribute("data-dl-of") + '"] a.dl[data-file]');
+  if (src) { a.setAttribute("data-file", src.getAttribute("data-file")); a.classList.add("dl"); }
+});
 document.querySelectorAll("a.dl[data-file]").forEach(function (a) {
   a.href = DL + encodeURIComponent(a.getAttribute("data-file"));
   a.setAttribute("download", "");
@@ -99,6 +104,11 @@ function installHelp(file, name) {
 
 document.querySelectorAll(".wa-help").forEach(function (a) {
   a.href = waLink("Hello NEXTACH, I would like to know more about your software.");
+  external(a);
+});
+
+document.querySelectorAll(".wa-idea").forEach(function (a) {   // 13-12-2026: "More utilities on the way" tile
+  a.href = waLink("Hello NEXTACH, I have an idea for a new utility.\n\nMy business: \nWhat I need: ");
   external(a);
 });
 
