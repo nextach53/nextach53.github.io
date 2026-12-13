@@ -706,3 +706,10 @@ html[lang] body pre { font-family: Consolas, "Courier New", monospace; }
 /* 04-12-2026: value line in place of prices */
 .p-value { margin: 14px 0 4px; padding: 10px 14px; border-left: 4px solid #f5b521; background: rgba(245,181,33,.10); border-radius: 10px; font-size: 15px; line-height: 1.5; }
 .p-value b { color: inherit; }
+
+/* 12-12-2026 (owner): Instagram logo + link (instagram.com/nextach53) */
+.ig-link { display: inline-flex !important; align-items: center; gap: 8px; text-decoration: none; }
+.ig-ico { width: 22px; height: 22px; flex: 0 0 auto; border-radius: 6px; }
+.f-brand .f-social { margin-top: 14px; font-weight: 600; }
+.f-brand .f-social .ig-ico { width: 28px; height: 28px; }
+.contact .lines .ig-link { margin-top: 6px; font-weight: 600; }
