@@ -65,8 +65,7 @@
           : '<label class="q-check"><input type="checkbox" data-p="' + d.p + '" data-k="remote"' + (r.remote ? " checked" : "") + "> " +
             "Web Services - online login (use it from a browser / mobile outside your office)</label>" +
             (d.p === "BOOK" ? '<p class="q-hint">Stock locations (godowns / shops): as many as you need.</p>' : "") +
-            (d.p === "FEE" ? '<label class="q-check"><input type="checkbox" data-p="FEE" data-k="apps"' + (r.apps ? " checked" : "") + "> " +
-              "Student &amp; Faculty App - phone app for faculty (daily performance, monthly targets, class attendance) and students (attendance by location, own performance)</label>" : "")) + "</div></div>";
+            (d.p === "FEE" ? '<p class="q-hint">Included: the Student &amp; Faculty App - phone app for faculty (daily performance, monthly targets, class attendance) and students (attendance by location, own performance).</p>' : "")) + "</div></div>";
     }).join("") || '<p class="q-hint">Choose a product above.</p>';
     $("q-reqs").querySelectorAll("input").forEach(function (i) {
       i.addEventListener("input", function () { req[i.dataset.p][i.dataset.k] = i.type === "checkbox" ? i.checked : i.value; summary(); });
@@ -76,7 +75,7 @@
   function lineOf(d) {
     var r = req[d.p] || {};
     return d.fields.map(function (x) { return x[1].split(" (")[0] + ": " + r[x[0]]; }).join(", ") +
-      (r.remote && d.p !== "PUNCH" && d.p !== "DOCTOR" && d.p !== "DRIVE" && d.p !== "ASHIYANA" ? ", Web Services" : "") + (r.apps && d.p === "FEE" ? ", Student & Faculty App" : "");
+      (r.remote && d.p !== "PUNCH" && d.p !== "DOCTOR" && d.p !== "DRIVE" && d.p !== "ASHIYANA" ? ", Web Services" : "") + (d.p === "FEE" ? ", Student & Faculty App (included)" : "");
   }
 
   function summary() {
