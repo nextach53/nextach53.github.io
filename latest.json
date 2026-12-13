@@ -1,56 +1,56 @@
 {
  "products": {
   "ASHIYANA": {
-   "built": "2026-12-11T10:34:02",
-   "code": 4,
+   "built": "2026-12-12T11:57:59",
+   "code": 6,
    "file": "NEXTACH_ASHIYANA_V1.0.5.apk",
-   "updated": "2026-12-11T10:33:53",
+   "updated": "2026-12-12T11:57:53",
    "version": "1.0.5"
   },
   "BOOK": {
-   "built": "2026-12-09T23:02:56",
+   "built": "2026-12-12T11:53:23",
    "file": "NEXTACH_BOOK_Setup_V1.0.5.exe",
-   "updated": "2026-12-09T23:30:43",
+   "updated": "2026-12-12T12:30:41",
    "version": "1.0.5"
   },
   "DOCTOR": {
-   "built": "2026-12-11T10:39:51",
-   "code": 35,
+   "built": "2026-12-12T12:54:38",
+   "code": 37,
    "file": "NEXTACH_DOCTOR_V1.0.5.apk",
-   "updated": "2026-12-11T10:39:43",
+   "updated": "2026-12-12T12:54:33",
    "version": "1.0.5"
   },
   "DORMA": {
-   "built": "2026-12-09T23:30:53",
+   "built": "2026-12-12T12:00:15",
    "file": "NEXTACH_DORMA_Setup_V1.0.5.exe",
-   "updated": "2026-12-09T23:50:20",
+   "updated": "2026-12-12T12:26:24",
    "version": "1.0.5"
   },
   "DRIVE": {
-   "built": "2026-12-11T10:46:00",
-   "code": 15,
+   "built": "2026-12-12T12:31:31",
+   "code": 16,
    "file": "NEXTACH_DRIVE_V1.0.5.apk",
-   "updated": "2026-12-11T10:45:52",
+   "updated": "2026-12-12T12:31:26",
    "version": "1.0.5"
   },
   "FEE": {
-   "built": "2026-12-09T23:50:28",
+   "built": "2026-12-12T12:31:10",
    "file": "NEXTACH_FEE_Setup_V1.0.5.exe",
-   "updated": "2026-12-10T00:11:32",
+   "updated": "2026-12-12T12:48:55",
    "version": "1.0.5"
   },
   "PUNCH": {
-   "built": "2026-12-11T10:54:40",
-   "code": 75,
+   "built": "2026-12-12T13:06:35",
+   "code": 76,
    "file": "NEXTACH_PUNCH_V1.0.5.apk",
-   "updated": "2026-12-11T10:53:14",
+   "updated": "2026-12-12T13:05:13",
    "version": "1.0.5"
   },
   "PUNCH_WAVE": {
-   "built": "2026-12-11T10:54:42",
-   "code": 52,
+   "built": "2026-12-12T13:06:36",
+   "code": 53,
    "file": "NEXTACH_PUNCH_WAVE_V1.0.5.apk",
-   "updated": "2026-12-11T10:54:33",
+   "updated": "2026-12-12T13:06:32",
    "version": "1.0.5"
   }
  }
