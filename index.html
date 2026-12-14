@@ -49,7 +49,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=a2da7d4b">
+<link rel="stylesheet" href="style.css?v=386d8af5">
 <!-- 02-12-2026 language (English / हिन्दी / العربية / Kiswahili): chosen before the page shows; the texts are swapped by site.js from i18n_<code>.json -->
 <script>(function(){try{var m=location.search.match(/[?&]lang=(en|hi|ar|sw)\b/),l=m?m[1]:localStorage.getItem("nx_lang");if(m)localStorage.setItem("nx_lang",l);if(l&&l!=="en"&&/^(hi|ar|sw)$/.test(l)){var d=document.documentElement;d.lang=l;if(l==="ar")d.dir="rtl";d.classList.add("i18n-wait");setTimeout(function(){d.classList.remove("i18n-wait")},3000);if(l==="hi"){var f=document.createElement("link");f.id="nx-font-hi";f.rel="stylesheet";f.href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap";document.head.appendChild(f);}}}catch(e){}})();</script>
 </head>
@@ -79,7 +79,7 @@
       <span class="pill">✦ Effortless Management · Made in India</span>
       <h1>Run your business, <span class="hl">not your software.</span></h1>
       <p>Ready to Use software for accounts, staff, coaching institutes, hostels, clinics and travel agents. Pay once, keep your data on your own computer or phone &ndash; and reach it from anywhere.</p>
-      <div class="h2-logos"><a href="#t-ashiyana" title="NEXTACH ASHIYANA" data-launch="ASHIYANA"><img src="product_ashiyana.png" alt="NEXTACH ASHIYANA"></a><a href="#t-book" title="NEXTACH BOOK"><img src="product_book.png" alt="NEXTACH BOOK"></a><a href="#t-doctor" title="NEXTACH DOCTOR" data-launch="DOCTOR"><img src="product_doctor.png" alt="NEXTACH DOCTOR"></a><a href="#t-dorma" title="NEXTACH DORMA"><img src="product_dorma.png" alt="NEXTACH DORMA"></a><a href="#t-drive" title="NEXTACH DRIVE" data-launch="DRIVE"><img src="product_drive.png" alt="NEXTACH DRIVE"></a><a href="#t-fee" title="NEXTACH FEE"><img src="product_fee.png" alt="NEXTACH FEE"></a><a href="#t-punch" title="NEXTACH PUNCH"><img src="product_punch.png" alt="NEXTACH PUNCH"></a><a class="h2-all" href="#businesses">See all products ↓</a></div>
+      <div class="h2-logos"><a href="#t-ashiyana" title="NEXTACH ASHIYANA" data-launch="ASHIYANA"><img src="product_ashiyana.png" alt="NEXTACH ASHIYANA"></a><a href="#t-book" title="NEXTACH BOOK"><img src="product_book.png" alt="NEXTACH BOOK"></a><a href="#t-doctor" title="NEXTACH DOCTOR" data-launch="DOCTOR"><img src="product_doctor.png" alt="NEXTACH DOCTOR"></a><a href="#t-dorma" title="NEXTACH DORMA"><img src="product_dorma.png" alt="NEXTACH DORMA"></a><a href="#t-drive" title="NEXTACH DRIVE" data-launch="DRIVE"><img src="product_drive.png" alt="NEXTACH DRIVE"></a><a href="#t-fee" title="NEXTACH FEE"><img src="product_fee.png" alt="NEXTACH FEE"></a><a href="#t-onduty" title="NEXTACH ONDUTY" data-launch="ONDUTY"><img src="product_onduty.png" alt="NEXTACH ONDUTY"></a><a href="#t-punch" title="NEXTACH PUNCH"><img src="product_punch.png" alt="NEXTACH PUNCH"></a><a class="h2-all" href="#businesses">See all products ↓</a></div>
     </div>
     <div class="h2-art reveal" aria-label="Screens of the NEXTACH products">
       <figure class="h2-scr s-dorma"><img src="shot_dorma.jpg" alt="NEXTACH DORMA bed chart"><figcaption>DORMA</figcaption></figure>
@@ -158,6 +158,14 @@
           <div class="pt-name"><img src="product_fee.png" alt=""><div><b>NEXTACH FEE</b><small>Coaching institutes &amp; academies</small></div></div>
           <p>Admissions, fee dues and instalments, receipts on WhatsApp, QR attendance and ID cards, Student &amp; Faculty app included.</p>
           <div class="pt-act"><a class="pt-dl" data-dl-of="FEE" href="#fee">⬇ Download</a><a class="pt-more" href="#fee">See more →</a></div>
+        </div>
+      </article>
+      <article class="pt reveal" id="t-onduty" data-product="NEXTACH ONDUTY" data-launch="ONDUTY" style="--c:#1E3A68">
+        <a class="pt-art is-phone" href="#onduty" aria-label="See NEXTACH ONDUTY"><span class="pt-phone"><img src="tour_onduty_home.jpg" alt="NEXTACH ONDUTY screen" loading="lazy"></span><span class="pt-plat">Android</span></a>
+        <div class="pt-body">
+          <div class="pt-name"><img src="product_onduty.png" alt=""><div><b>NEXTACH ONDUTY</b><small>Any shop or business on WhatsApp</small></div></div>
+          <p>Your free 24x7 employee on WhatsApp: your own menu answers customers day and night - prices, timings, orders and bookings - and every enquiry reaches you as a lead.</p>
+          <div class="pt-act"><a class="pt-dl" data-dl-of="ONDUTY" href="#onduty">⬇ Download</a><a class="pt-more" href="#onduty">See more →</a></div>
         </div>
       </article>
       <article class="pt reveal" id="t-punch" data-product="NEXTACH PUNCH" style="--c:#7B3FB5">
@@ -492,7 +500,55 @@
     </div>
   </section>
 
-  <section class="product alt reveal" id="punch" data-product="NEXTACH PUNCH">
+  <!-- 14-12-2026 NEXTACH ONDUTY: every element with data-launch="ONDUTY" stays hidden until Publish finds the ONDUTY APK and its
+       screen tour (tour_onduty_home.jpg) - then sa\publish.py removes "hidden" by itself. While it is hidden, style.css gives
+       PUNCH the "alt" look so the sections still alternate. -->
+  <section class="product alt reveal" id="onduty" data-product="NEXTACH ONDUTY" data-launch="ONDUTY">
+    <div class="wrap">
+      <div class="p-in">
+      <div class="p-text">
+        <div class="p-title"><img src="product_onduty.png" alt=""><div><h3>NEXTACH ONDUTY <em class="new">New</em></h3><span class="plat">Android phone with your business WhatsApp</span></div></div>
+        <p class="tagline">Your free 24x7 employee. Works while you sleep.</p>
+        <p>One Android phone answers your customers on WhatsApp with your own menu - prices, timings, orders and bookings - day and night, Sundays and holidays, and every enquiry reaches you as a lead.</p>
+        <ul class="ticks">
+          <li>Design your own menu: answers, sub-menus, price list, location and "talk to us" - customers reply 1, 2, 3 or type a word</li>
+          <li>Ready starter packs for kirana stores, restaurants, salons, tuition classes, repair shops, real estate and more - change anything</li>
+          <li>Order, booking and enquiry forms: the bot asks your questions and saves the answers as a lead</li>
+          <li>Every new lead and every "talk to us" reaches your own WhatsApp at once - New, Follow up, Won, Lost</li>
+          <li>Outside your hours customers first read when you open - and still get the menu</li>
+          <li>English, Hindi, Arabic and Swahili - each customer chooses once; STOP and START respected</li>
+          <li>A customer who wants a person comes on top - you reply from the app and the bot keeps quiet</li>
+          <li>Linked WhatsApp (free) or the official WhatsApp Cloud API - a day summary on your WhatsApp every evening</li>
+          <li>Users with rights · Google Drive backup · works on one phone, no computer needed</li>
+        </ul>
+        <p class="meta">Version 1.0.5 · <span class="upd" title="Date and time this file was last updated (India time)">Updated 14-12-2026, 11:06 PM</span> · 26.2 MB · Android 9 or newer</p>
+        <p class="p-value"><b>Best value for money</b> &ndash; pay once for the software, then only very low yearly charges for updates and support.</p>
+        <div class="actions"><a class="btn btn-main dl" data-file="NEXTACH_ONDUTY_V1.0.5.apk" href="#">⬇ Download APK</a><a class="btn btn-quote act-q" href="quote.html#onduty" title="Tell us what you need - we send your quotation on WhatsApp">🧾 Get a quotation</a><a class="btn btn-line" href="#onduty-tour" title="See every screen of NEXTACH ONDUTY">◎ See the screens</a></div>
+      </div>
+      <div class="p-art"><a class="showcase sc-phone" href="#onduty-tour" aria-label="See the NEXTACH ONDUTY screens"><span class="sc-glow" aria-hidden="true"></span><div class="phone sc-back"><div class="screen"><img src="tour_onduty_options.jpg" alt="" loading="lazy"></div></div><div class="phone sc-front"><div class="screen"><img src="tour_onduty_chats.jpg" alt="NEXTACH ONDUTY screen with demonstration data" loading="lazy"></div></div><span class="sc-chip c1"><b>💬</b>Answers in seconds</span><span class="sc-chip c2"><b>🌙</b>Works while you sleep</span><span class="sc-chip c3"><b>📋</b>Every enquiry a lead</span></a><p class="p-cap">Real screens with demonstration data · <a href="#onduty-tour">take the tour ↓</a></p></div>
+      </div>
+      <div class="p-tour p-tour-phone" id="onduty-tour">
+        <h4 class="tour-head">NEXTACH ONDUTY <span class="accent">screen by screen</span></h4>
+        <div class="tour-in">
+          <div class="tour-tabs" role="tablist" aria-label="NEXTACH ONDUTY screens">
+          <button type="button" role="tab" class="on" data-img="tour_onduty_home.jpg" data-t="Your bot's day at a glance" data-d="Bot on duty, customers today, answers given, new leads and chats waiting for you - tap a count for that list."><b>01</b>Home</button>
+          <button type="button" role="tab" data-img="tour_onduty_chats.jpg" data-t="Every chat, live" data-d="What each customer asked and what the bot replied - a customer who wants a person comes on top and you reply from the app."><b>02</b>Chats</button>
+          <button type="button" role="tab" data-img="tour_onduty_options.jpg" data-t="Your own menu" data-d="Answers, sub-menus, price list, forms and location - in the order customers see them, with the words that open each one."><b>03</b>Menu</button>
+          <button type="button" role="tab" data-img="tour_onduty_builder.jpg" data-t="Option Builder" data-d="Name, answer and keywords in English - Hindi, Arabic and Swahili if you want them. A form asks your questions one by one."><b>04</b>Builder</button>
+          <button type="button" role="tab" data-img="tour_onduty_leads.jpg" data-t="Every enquiry a lead" data-d="Orders, bookings and enquiries with the customer's answers - New, Follow up, Won or Lost, and one tap to reply on WhatsApp."><b>05</b>Leads</button>
+          <button type="button" role="tab" data-img="tour_onduty_items.jpg" data-t="Your price list" data-d="Products, services, fees or plans with prices, by category - the bot sends them when a customer asks for prices."><b>06</b>Prices</button>
+          </div>
+          <figure class="tour-view">
+            <div class="phone"><div class="screen"><img class="tour-img" src="tour_onduty_home.jpg" alt="NEXTACH ONDUTY Home screen with demonstration data" loading="lazy"></div></div>
+            <figcaption><span class="eyebrow tour-n">Screen 01</span><h3 class="tour-t">Your bot's day at a glance</h3><p class="tour-d">Bot on duty, customers today, answers given, new leads and chats waiting for you - tap a count for that list.</p>
+              <button type="button" class="btn btn-line btn-sm tour-big">View larger ↗</button></figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="product reveal" id="punch" data-product="NEXTACH PUNCH">
     <div class="wrap">
       <div class="p-in">
       <div class="p-text">
@@ -583,6 +639,7 @@
 6cbf9c642e1c0b78390ec1a97c7272dc65c808f385907ac8b840cd78a78fa753  NEXTACH_DORMA_Setup_V1.0.5.exe
 f877338111e57521136aff300faf6e2fd93f31f2f1561df4a1149869219b5c3b  NEXTACH_DRIVE_V1.0.5.apk
 3264da1dff189dc857d7fda79771da3fa625f48def499d26e8d4046b9f927b21  NEXTACH_FEE_Setup_V1.0.5.exe
+031c20e6f33138bae2d8c908c1efae35f7c11818513a31adb8bbf8f6df0401cb  NEXTACH_ONDUTY_V1.0.5.apk
 994229577458b01c62cdec866c9df91ed60b1682ae58920f3512fb1b0447edb4  NEXTACH_PUNCH_V1.0.5.apk
 7f26a563a370f533e750ff3a2b569724d658c3966c18dec97ba2fc89b3aaa2fd  NEXTACH_PUNCH_WAVE_V1.0.5.apk</pre></details>
   </div>
@@ -650,7 +707,7 @@ f877338111e57521136aff300faf6e2fd93f31f2f1561df4a1149869219b5c3b  NEXTACH_DRIVE_
     <div class="f-brand"><a class="logo" href="#top"><img src="nextach_mark.png" alt="">NEXTACH</a>
       <p>Effortless Management - simple, reliable business software from Indore, India.</p>
       <a class="ig-link f-social" href="https://www.instagram.com/nextach53/" target="_blank" rel="noopener" title="NEXTACH on Instagram" aria-label="NEXTACH on Instagram"><svg class="ig-ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#ig-ico"></use></svg>@nextach53</a></div>
-    <div><h5>Products</h5><a href="#ashiyana" data-launch="ASHIYANA">NEXTACH ASHIYANA</a><a href="#book">NEXTACH BOOK</a><a href="#doctor" data-launch="DOCTOR">NEXTACH DOCTOR</a><a href="#dorma">NEXTACH DORMA</a><a href="#drive" data-launch="DRIVE">NEXTACH DRIVE</a><a href="#fee">NEXTACH FEE</a><a href="#punch">NEXTACH PUNCH</a></div>
+    <div><h5>Products</h5><a href="#ashiyana" data-launch="ASHIYANA">NEXTACH ASHIYANA</a><a href="#book">NEXTACH BOOK</a><a href="#doctor" data-launch="DOCTOR">NEXTACH DOCTOR</a><a href="#dorma">NEXTACH DORMA</a><a href="#drive" data-launch="DRIVE">NEXTACH DRIVE</a><a href="#fee">NEXTACH FEE</a><a href="#onduty" data-launch="ONDUTY">NEXTACH ONDUTY</a><a href="#punch">NEXTACH PUNCH</a></div>
     <div><h5>Company</h5><a href="#why">Why NEXTACH</a><a href="#businesses">Who it is for</a><a href="#countries">Countries</a><a href="#referral">Refer &amp; Earn</a></div>
     <div><h5>Help</h5><a href="#activate">Get started</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="privacy.html">Privacy policy</a></div>
     <div><h5>Contact</h5><a href="https://nextach.in">nextach.in</a><a href="tel:+919109955733">Contact: +91 9109955733</a><a href="mailto:nextach53@gmail.com">nextach53@gmail.com</a><a href="https://wa.me/919179172153" target="_blank" rel="noopener">Nextach Care (WhatsApp): +91 9179172153</a><a href="mailto:nextachcare@gmail.com">nextachcare@gmail.com</a><a class="ig-link" href="https://www.instagram.com/nextach53/" target="_blank" rel="noopener" title="NEXTACH on Instagram"><svg class="ig-ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#ig-ico"></use></svg>@nextach53</a><span>146, Khatiwala Tank, Indore - 452014, MP, India</span><span>GSTIN: 23AHSPG1884F1Z9</span></div>
