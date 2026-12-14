@@ -774,3 +774,10 @@ html[lang] body pre { font-family: Consolas, "Courier New", monospace; }
 @media (max-width: 540px) { .pgrid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .pt-orb, .pt-spark { animation: none; } }
 [dir="rtl"] .h2-all { margin: 0 6px 0 0; }
+
+/* 14-12-2026: NEXTACH ONDUTY (between FEE and PUNCH) is "alt" and PUNCH plain; while ONDUTY is hidden PUNCH takes the "alt" look */
+#onduty[hidden] + #punch { background: var(--bg2); }
+#onduty[hidden] + #punch .p-text { order: 2; }
+#onduty[hidden] + #punch .p-tour .tour-tabs button:not(.on) { background: #fff; }
+#onduty[hidden] + #punch .p-plan { background: #fffdf7; }
+@media (max-width: 900px) { #onduty[hidden] + #punch .p-text { order: 0; } }
