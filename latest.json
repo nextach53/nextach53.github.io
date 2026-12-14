@@ -1,63 +1,63 @@
 {
  "products": {
   "ASHIYANA": {
-   "built": "2026-12-14T12:35:01",
-   "code": 7,
+   "built": "2026-12-15T00:42:10",
+   "code": 8,
    "file": "NEXTACH_ASHIYANA_V1.0.5.apk",
-   "updated": "2026-12-14T12:34:52",
+   "updated": "2026-12-15T00:42:06",
    "version": "1.0.5"
   },
   "BOOK": {
-   "built": "2026-12-14T18:38:56",
+   "built": "2026-12-15T00:52:02",
    "file": "NEXTACH_BOOK_Setup_V1.0.5.exe",
-   "updated": "2026-12-14T19:16:13",
+   "updated": "2026-12-15T01:18:56",
    "version": "1.0.5"
   },
   "DOCTOR": {
-   "built": "2026-12-14T12:48:03",
-   "code": 39,
+   "built": "2026-12-15T00:42:15",
+   "code": 40,
    "file": "NEXTACH_DOCTOR_V1.0.5.apk",
-   "updated": "2026-12-14T12:47:58",
+   "updated": "2026-12-15T00:42:11",
    "version": "1.0.5"
   },
   "DORMA": {
-   "built": "2026-12-12T12:00:15",
+   "built": "2026-12-15T01:34:59",
    "file": "NEXTACH_DORMA_Setup_V1.0.5.exe",
-   "updated": "2026-12-12T12:26:24",
+   "updated": "2026-12-15T01:49:38",
    "version": "1.0.5"
   },
   "DRIVE": {
-   "built": "2026-12-14T12:48:07",
-   "code": 18,
+   "built": "2026-12-15T00:49:01",
+   "code": 19,
    "file": "NEXTACH_DRIVE_V1.0.5.apk",
-   "updated": "2026-12-14T12:48:03",
+   "updated": "2026-12-15T00:48:56",
    "version": "1.0.5"
   },
   "FEE": {
-   "built": "2026-12-14T18:38:56",
+   "built": "2026-12-15T01:05:42",
    "file": "NEXTACH_FEE_Setup_V1.0.5.exe",
-   "updated": "2026-12-14T19:11:38",
+   "updated": "2026-12-15T01:34:03",
    "version": "1.0.5"
   },
   "ONDUTY": {
-   "built": "2026-12-14T23:06:52",
-   "code": 3,
+   "built": "2026-12-15T00:33:28",
+   "code": 4,
    "file": "NEXTACH_ONDUTY_V1.0.5.apk",
-   "updated": "2026-12-14T23:06:48",
+   "updated": "2026-12-15T00:33:23",
    "version": "1.0.5"
   },
   "PUNCH": {
-   "built": "2026-12-14T12:54:39",
-   "code": 78,
+   "built": "2026-12-15T00:51:01",
+   "code": 79,
    "file": "NEXTACH_PUNCH_V1.0.5.apk",
-   "updated": "2026-12-14T12:52:59",
+   "updated": "2026-12-15T00:49:33",
    "version": "1.0.5"
   },
   "PUNCH_WAVE": {
-   "built": "2026-12-14T12:54:40",
-   "code": 55,
+   "built": "2026-12-15T00:51:02",
+   "code": 56,
    "file": "NEXTACH_PUNCH_WAVE_V1.0.5.apk",
-   "updated": "2026-12-14T12:54:34",
+   "updated": "2026-12-15T00:50:57",
    "version": "1.0.5"
   }
  }
