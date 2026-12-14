@@ -26,6 +26,10 @@
       fields: [["users", "Users (including Admin)", 3, 1, 1000000000]] },     // 10-12-2026 (owner): vehicles unlimited + free
     { p: "FEE", name: "NEXTACH FEE", what: "Coaching & tutorial institutes", img: "product_fee.png",
       fields: [["branches", "Branches", 1, 1, 1000000000], ["users", "Users (including Admin)", 3, 1, 1000000000]] },
+    // 14-12-2026 NEXTACH ONDUTY: launched on the website (14-12-2026)
+    // "employees" = the number of OPTIONS (Super Admin reads it so); 50 included, extra options in sets of 50
+    { p: "ONDUTY", name: "NEXTACH ONDUTY", what: "WhatsApp bot for any business (Android)", img: "product_onduty.png",
+      fields: [["users", "Users (including Admin)", 3, 1, 1000000000], ["employees", "Menu options", 50, 1, 1000000000]] },
     { p: "PUNCH", name: "NEXTACH PUNCH", what: "Staff attendance & payroll (Android)", img: "product_punch.png",
       fields: [["users", "Users (including Admin)", 3, 1, 1000000000], ["employees", "Employees", 3, 1, 1000000000]] }
   ];
@@ -46,7 +50,7 @@
     });
     var ref = (location.search.match(/[?&]ref=([A-Za-z0-9-]{4,20})/) || [])[1];    // quote.html?ref=NX-AB12CD fills the referral code
     if (ref) form.ref_code.value = ref.toUpperCase();
-    var want = (location.hash.match(/(ashiyana|book|doctor|dorma|drive|fee|punch)/gi) || []);    // quote.html#book+punch preselects
+    var want = (location.hash.match(/(ashiyana|book|doctor|dorma|drive|fee|onduty|punch)/gi) || []);    // quote.html#book+punch preselects
     want.forEach(function (w) { var cb = $("q-prods").querySelector('input[value="' + w.toUpperCase() + '"]'); if (cb) { cb.checked = true; cb.dispatchEvent(new Event("change")); } });
   }
 
@@ -61,6 +65,7 @@
         (d.p === "ASHIYANA" ? '<p class="q-hint">Included: 1 Admin + 2 Users and 1 society with any number of wings and flats; bills, receipts and reminders on WhatsApp.</p>'
           : d.p === "DOCTOR" ? '<p class="q-hint">Included: the WhatsApp booking bot, queue alerts and receipts on WhatsApp.</p>'
           : d.p === "DRIVE" ? '<p class="q-hint">Included: the booking link, driver offers on WhatsApp, quotes, receipts and invoices on WhatsApp. Drivers are not counted.</p>'
+          : d.p === "ONDUTY" ? '<p class="q-hint">Included: 3 users and 50 menu options, starter packs, leads, 4 languages, Linked WhatsApp or the Cloud API. More options in sets of 50.</p>'
           : d.p === "PUNCH" ? '<p class="q-hint">Included: face, ID-card, Bluetooth and location (GPS) punching.</p>'
           : '<label class="q-check"><input type="checkbox" data-p="' + d.p + '" data-k="remote"' + (r.remote ? " checked" : "") + "> " +
             "Web Services - online login (use it from a browser / mobile outside your office)</label>" +
@@ -75,7 +80,7 @@
   function lineOf(d) {
     var r = req[d.p] || {};
     return d.fields.map(function (x) { return x[1].split(" (")[0] + ": " + r[x[0]]; }).join(", ") +
-      (r.remote && d.p !== "PUNCH" && d.p !== "DOCTOR" && d.p !== "DRIVE" && d.p !== "ASHIYANA" ? ", Web Services" : "") + (d.p === "FEE" ? ", Student & Faculty App (included)" : "");
+      (r.remote && d.p !== "PUNCH" && d.p !== "DOCTOR" && d.p !== "DRIVE" && d.p !== "ASHIYANA" && d.p !== "ONDUTY" ? ", Web Services" : "") + (d.p === "FEE" ? ", Student & Faculty App (included)" : "");
   }
 
   function summary() {
