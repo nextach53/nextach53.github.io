@@ -14,10 +14,10 @@
    "version": "1.0.5"
   },
   "DOCTOR": {
-   "built": "2026-12-15T00:42:15",
-   "code": 40,
+   "built": "2026-12-15T15:38:05",
+   "code": 42,
    "file": "NEXTACH_DOCTOR_V1.0.5.apk",
-   "updated": "2026-12-15T00:42:11",
+   "updated": "2026-12-15T15:37:56",
    "version": "1.0.5"
   },
   "DORMA": {
@@ -47,17 +47,17 @@
    "version": "1.0.5"
   },
   "PUNCH": {
-   "built": "2026-12-15T00:51:01",
-   "code": 79,
+   "built": "2026-12-15T15:42:29",
+   "code": 81,
    "file": "NEXTACH_PUNCH_V1.0.5.apk",
-   "updated": "2026-12-15T00:49:33",
+   "updated": "2026-12-15T15:42:12",
    "version": "1.0.5"
   },
   "PUNCH_WAVE": {
-   "built": "2026-12-15T00:51:02",
-   "code": 56,
+   "built": "2026-12-15T15:42:33",
+   "code": 57,
    "file": "NEXTACH_PUNCH_WAVE_V1.0.5.apk",
-   "updated": "2026-12-15T00:50:57",
+   "updated": "2026-12-15T15:37:29",
    "version": "1.0.5"
   }
  }
