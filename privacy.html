@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy policy - NEXTACH</title>
-<meta name="description" content="Privacy policy for NEXTACH BOOK, DORMA, FEE and PUNCH.">
+<meta name="description" content="Privacy policy for NEXTACH ASHIYANA, BOOK, DOCTOR, DORMA, DRIVE, FEE, ONDUTY, PUNCH and QUICKFIX.">
 <link rel="canonical" href="https://nextach.in/privacy.html">
 <link rel="icon" href="nextach_mark.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
@@ -20,14 +20,16 @@
 
 <main class="wrap doc">
   <h1>Privacy policy</h1>
-  <p class="muted">Effective 17 December 2026 · applies to NEXTACH BOOK, DORMA and FEE (Windows) and NEXTACH PUNCH (Android).
-    Section 4 (Google Drive backup) also applies to NEXTACH ASHIYANA, DOCTOR, DRIVE, ONDUTY and QUICKFIX (Android).</p>
+  <p class="muted">Effective 17 December 2026 · applies to NEXTACH BOOK, DORMA and FEE (Windows) and NEXTACH ASHIYANA, DOCTOR, DRIVE,
+    ONDUTY, PUNCH and QUICKFIX (Android)</p>
 
   <h2>In short</h2>
   <ul>
     <li>Everything you enter stays on your own phone or computer. NEXTACH does not run servers that receive it - except
       punches from employees' phones at other work sites, which pass through NEXTACH for a short time if the Admin switches
-      on location punching (section 7A).</li>
+      on location punching (section 7A), booking forms of DRIVE (section 11D) and, if a business chooses Meta's Cloud API,
+      messages to ONDUTY (section 11E).</li>
+    <li>NEXTACH QUICKFIX is our own service: customers and partners give their details to NEXTACH (section 11F).</li>
     <li>Once a week the software sends NEXTACH a short licence check-in (licence, device code, company name and contact) to protect against copied or cracked copies and to help with your trial - never your business data (section 7).</li>
     <li>Google Drive backup is optional. The app can reach only the backup files it creates in your own Drive.</li>
     <li>WhatsApp messages are optional. If the Admin links a WhatsApp number, the app sends only the messages described below.</li>
@@ -36,8 +38,10 @@
 
   <h2>1. Who we are</h2>
   <p>NEXTACH develops business software: NEXTACH BOOK (accounts &amp; inventory), DORMA (hostels &amp; PGs) and FEE
-    (coaching institutes) for Windows, and NEXTACH PUNCH, an attendance and payroll app for Android. Sections 2, 3 and 10
-    describe PUNCH; section 11 describes the Windows products.
+    (coaching institutes) for Windows, and for Android NEXTACH PUNCH (attendance and payroll), ASHIYANA (housing societies),
+    DOCTOR (clinics), DRIVE (travel agencies) and ONDUTY (WhatsApp assistant). It also runs the service NEXTACH QUICKFIX.
+    Sections 2, 3 and 10 describe PUNCH; section 11 describes the Windows products; sections 11A to 11F describe the other
+    Android apps and QUICKFIX.
     Contact: <a href="mailto:nextach53@gmail.com">nextach53@gmail.com</a>.</p>
 
   <h2>2. Data the app keeps on your device</h2>
@@ -179,6 +183,118 @@
       Internet. Only the request for the day's rates is sent - no business data.</li>
     <li><b>Licence activation</b>: the request file contains the business name and contact details, the numbers of branches,
       users and locations requested, and a computer code made from the computer's identifiers by a one-way hash.</li>
+  </ul>
+
+  <h2 id="android-apps">11A. NEXTACH ASHIYANA, DOCTOR, DRIVE and ONDUTY (Android)</h2>
+  <p>These four apps are used by a business on its own phone. The business (the "Admin") enters and controls the data, and
+    customers, patients, members and drivers should ask that business to correct or remove their details. What is the same
+    in all four:</p>
+  <ul>
+    <li><b>Where data is kept</b>: in the app's private storage on that phone. NEXTACH has no copy. The exceptions are the
+      short-time mailboxes of DRIVE (section 11D) and ONDUTY (section 11E).</li>
+    <li><b>In every app</b>: the company profile and logo, the app users with their names, mobile numbers and PINs (kept only
+      as a one-way hash), the licence, an activity log and a list of the WhatsApp messages sent.</li>
+    <li><b>WhatsApp (optional)</b>: works through the number the Admin links, as in section 5. While the app is connected it
+      reads the messages that reach that number, to answer them and to act on words such as STOP. Because the business uses
+      its own number, its private chats on that number pass through the app on the phone too.</li>
+    <li><b>Permissions</b>: Internet; notifications; fingerprint for the app login (the app never receives the
+      fingerprint); and running in the background or after a restart, so that messages and backups work while the app is
+      closed. Photos are taken with the phone's own camera app or picked one by one - the app cannot read the gallery. These
+      apps do not use the phone's location, contacts or microphone.</li>
+    <li><b>Licence check-in and updates</b>: section 7 applies to these apps as well. If the Admin applies for the free
+      trial in the app, the business name, contact person, WhatsApp number, city and the numbers of users and extras wanted
+      are sent to NEXTACH. The app also reads a small file on nextach.in to see whether a new version is out.</li>
+    <li><b>Google Drive backup (optional)</b>: section 4. A backup holds everything the app keeps.</li>
+    <li><b>Deleting</b>: records stay until the Admin removes them. A record that already has bills, bookings, visits or
+      receipts is cancelled or made inactive instead of being deleted, because the accounts need it. Uninstalling the app
+      deletes its data from the phone; only the date of the first start is kept by Google Play services on that phone, so
+      that the free trial is not counted twice.</li>
+  </ul>
+
+  <h2 id="ashiyana">11B. NEXTACH ASHIYANA (housing societies)</h2>
+  <ul>
+    <li><b>Data kept</b>: the society's details and bank / UPI details; wings and flats; members (owners, tenants, family)
+      with name, mobile number, e-mail, share certificate number and dates; bills, dues, receipts and payment references;
+      vendors and expenses with photos of bills; and complaints. A member who has left is made inactive; the details stay
+      for the society's accounts.</li>
+    <li><b>Messages</b>: bills, receipts, reminders, statements and notices go to the members' WhatsApp numbers entered by the
+      society. A member can send STOP to end them.</li>
+  </ul>
+
+  <h2 id="doctor">11C. NEXTACH DOCTOR (clinics)</h2>
+  <ul>
+    <li><b>Data kept</b>: doctors, their timings and fees; patients with name, mobile number, gender, age or date of birth,
+      relation to the family member who books, and - if the clinic fills them in - address, blood group, ABHA number and
+      address and a note; appointments and tokens with the visit type and a note; receipts and payment references. A parent
+      or the clinic can enter a child as a patient.</li>
+    <li><b>No medical records</b>: the app has no place for diagnosis, prescriptions or test reports.</li>
+    <li><b>WhatsApp booking</b>: patients can book by chatting with the clinic's number. The conversation is kept on the
+      clinic's phone for 60 days; the list of sent messages stays in the app. Messages carry the patient's name, doctor, token, time and fee.</li>
+    <li><b>Text messages (optional)</b>: for patients without WhatsApp the app can send the same messages as SMS from the
+      clinic's SIM. It needs the permission to send SMS, and the phone-state permission only to show which SIM to use. It
+      cannot read text messages.</li>
+    <li><b>Calendar (optional)</b>: the clinic can choose a calendar on its phone for each doctor. The app then writes the
+      tokens with the patient's name, code, mobile number and visit type into that calendar, and the calendar's own provider (for example Google) may copy it
+      to the doctor's other devices. The calendar permission is used only to list the calendars and to keep these entries.</li>
+    <li><b>Export</b>: the clinic can save patients, appointments and receipts as a file for another clinic software. The file
+      goes only where the clinic sends it.</li>
+  </ul>
+
+  <h2 id="drive">11D. NEXTACH DRIVE (travel agencies)</h2>
+  <ul>
+    <li><b>Data kept</b>: customers with name, mobile number, city, company, GSTIN, address and, for self-drive, the driving
+      licence number and the type and last digits of a photo ID; drivers and vehicle owners with mobile number, licence
+      details and UPI ID; vehicles with photos and document dates; bookings with places and times, fares, payments, invoices,
+      trip reports and ratings.</li>
+    <li><b>Who sees what</b>: when a trip is fixed, the customer gets the driver's name and mobile number, and the driver gets
+      the customer's name, mobile number and trip. A driver who is only asked does not get the customer's number.</li>
+    <li><b>Booking link</b>: the link sent on WhatsApp opens a form at checkin.nextach.in, a NEXTACH mailbox. It holds the
+      customer's WhatsApp number, name and what the customer fills in (trip, places, date and time, persons, luggage and a
+      note), with the agency's name, phone number, vehicle types and terms. The form is deleted as soon as the agency's phone
+      has collected it, and at the latest after 7 days. A link works for up to 3 days and its record is deleted 7 days after
+      it ends. The agency's entry is deleted when its phone has not connected for 120 days. NEXTACH does not look at, share
+      or use this data for anything else.</li>
+  </ul>
+
+  <h2 id="onduty">11E. NEXTACH ONDUTY (WhatsApp assistant for any business)</h2>
+  <ul>
+    <li><b>Data kept</b>: the answers, items, pictures and PDF files the business puts in its Bot; the people who write to the
+      business, with WhatsApp number, name and language; their enquiries and orders with the answers they gave; and the
+      conversations, which are kept for 60 days. The list of sent messages and the enquiries stay until the business deletes the app's data.</li>
+    <li><b>Linked WhatsApp</b>: messages go directly between the phone and WhatsApp. NEXTACH does not receive them.</li>
+    <li><b>WhatsApp Business Cloud API (only if the business chooses it)</b>: Meta delivers incoming messages to a web
+      address, so they pass through a NEXTACH mailbox (checkin.nextach.in). It holds the sender's number and WhatsApp name,
+      the text and the time - no pictures or files. A message is deleted when the business's phone has collected it, and at
+      the latest after 3 days. The mailbox also keeps the business's phone number ID and, if entered, its Meta app secret, to
+      check that messages really come from Meta; these are deleted when the phone has not connected for 120 days. Replies go
+      straight from the phone to Meta, and the business's access token is never sent to NEXTACH.</li>
+  </ul>
+
+  <h2 id="quickfix">11F. NEXTACH QUICKFIX (our own service)</h2>
+  <p>QUICKFIX is different: it is a service run by NEXTACH itself, on WhatsApp and at
+    <a href="https://quickfix.nextach.in">quickfix.nextach.in</a>. People who ask for a service and the service providers and
+    shops who register ("partners") give their details to NEXTACH.</p>
+  <ul>
+    <li><b>From customers</b>: name, WhatsApp and mobile number, area, what is needed and when, and the stars given after the
+      work.</li>
+    <li><b>From partners</b>: name, WhatsApp and mobile number, services or shop types, working hours, for shops the name,
+      address and delivery choices, the payment reference of the fee, stars, and who recommended them. Partners send a photo
+      of themselves or their shop on WhatsApp; it stays in that chat. NEXTACH may ask to see an ID card and notes only that it
+      was seen.</li>
+    <li><b>Who sees what</b>: the area, the kind of work, the time and what the customer wrote are sent to the partners we ask.
+      The customer's name and mobile number go only to the partner who takes the work. The customer then gets that partner's
+      name, mobile number and stars, and for shops the address.</li>
+    <li><b>Where it is kept</b>: on NEXTACH's own phone, with backups in NEXTACH's Google Drive. WhatsApp conversations are
+      deleted after 60 days; partners, requests and payments are kept as our records.</li>
+    <li><b>Deleting on request</b>: we delete the name, number, requests and chats from the app. The amount, date and payment
+      number of a fee stay for our accounts, without the name. If you sent STOP or were blocked, the number stays only for
+      that. Older backups still hold the details until they are replaced, at most 12 months later.</li>
+    <li><b>On the website</b>: what you fill in is deleted within about 2 days. The page that shows the state of your request,
+      with the partner's name and number, is deleted about 7 days after the last change.</li>
+    <li><b>WhatsApp</b>: messages travel through WhatsApp / Meta. If the Cloud API is used, incoming messages pass through the
+      mailbox described in section 11E.</li>
+    <li><b>Your choice</b>: send STOP on WhatsApp to get no more messages. To see, correct or delete your details, write to us
+      (section 13). We do not sell them or use them for advertising by others.</li>
   </ul>
 
   <h2>12. Changes</h2>
