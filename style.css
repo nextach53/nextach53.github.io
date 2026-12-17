@@ -786,3 +786,9 @@ html[lang] body pre { font-family: Consolas, "Courier New", monospace; }
 .qf-note { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
 /* 10 tiles: the last one fills the rest of its row (4 and 3 columns) */
 @media (min-width: 821px) { .pt-soon { grid-column: span 3; } .pt-soon .pt-body p { max-width: 640px; } }
+/* 18-12-2026: the punch line (owner) - above the product logos and in the footer */
+.hero2 .hero-text .h2-punch { margin: 18px 0 10px; font: 800 22px/1.3 Poppins, sans-serif; color: var(--gold2); }
+.foot .f-brand .f-punch { font: 700 16px/1.4 Poppins, sans-serif; color: var(--gold2); opacity: 1; margin-bottom: 6px; }
+@media (max-width: 560px) { .hero2 .hero-text .h2-punch { font-size: 19px; } }
+.h2-punch span, .f-punch { unicode-bidi: plaintext; }
+html[dir="rtl"] :is(.h2-punch, .f-punch) { text-align: right; }
