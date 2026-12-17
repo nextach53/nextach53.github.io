@@ -781,3 +781,8 @@ html[lang] body pre { font-family: Consolas, "Courier New", monospace; }
 #onduty[hidden] + #punch .p-tour .tour-tabs button:not(.on) { background: #fff; }
 #onduty[hidden] + #punch .p-plan { background: #fffdf7; }
 @media (max-width: 900px) { #onduty[hidden] + #punch .p-text { order: 0; } }
+
+/* 17-12-2026: NEXTACH QUICKFIX as a product (joining only) */
+.qf-note { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+/* 10 tiles: the last one fills the rest of its row (4 and 3 columns) */
+@media (min-width: 821px) { .pt-soon { grid-column: span 3; } .pt-soon .pt-body p { max-width: 640px; } }
