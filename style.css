@@ -38,6 +38,7 @@ img { max-width: 100%; display: block; }
 .links { display: flex; align-items: center; gap: 22px; }
 .links a:not(.btn) { color: #E4EAF3; text-decoration: none; font-weight: 500; font-size: 15px; }
 .links a:not(.btn):hover { color: var(--gold2); }
+.links a.qf-link { color: var(--gold2); font-weight: 700; white-space: nowrap; }      /* 19-12-2026 (owner): QUICKFIX link in the header, also on phones */
 
 /* ---------- hero ---------- */
 .hero { position: relative; overflow: hidden; color: #fff; padding: 64px 0 34px;
@@ -175,7 +176,7 @@ code { background: var(--bg2); padding: 1px 6px; border-radius: 5px; font-size: 
   .why-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 560px) {
-  .links a:not(.btn) { display: none; }
+  .links a:not(.btn):not(.qf-link) { display: none; }
   .hero { padding-top: 40px; }
   .hero-art { height: 200px; }
   .ticks { grid-template-columns: 1fr; }
