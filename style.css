@@ -791,3 +791,26 @@ html[lang] body pre { font-family: Consolas, "Courier New", monospace; }
 @media (max-width: 560px) { .hero2 .hero-text .h2-punch { font-size: 19px; } }
 .h2-punch span, .f-punch { unicode-bidi: plaintext; }
 html[dir="rtl"] :is(.h2-punch, .f-punch) { text-align: right; }
+
+/* ---------- 21-12-2026: FEE and DORMA - Windows and Android screen side by side, one tab changes both ---------- */
+.pair-note { text-align: center; color: var(--muted); margin: -12px 0 22px; }
+.tour-pair { display: flex; align-items: flex-end; justify-content: center; gap: 24px; }
+.pair-w { flex: 1 1 0; min-width: 0; }
+.pair-a { flex: 0 0 228px; }
+.pair-l { display: block; text-align: center; font: 700 12px Poppins, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--teal); margin-bottom: 8px; }
+.pair-a .phone { width: 100%; margin: 0; padding: 8px; border-radius: 28px; }
+.pair-a .screen { padding: 0; aspect-ratio: 720 / 1471; border-radius: 21px; }
+.pair-a .screen img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: top; }
+.pair-a img { cursor: zoom-in; }
+.zoom-in { display: flex; align-items: center; justify-content: center; gap: 20px; width: 100%; height: 100%; min-height: 0; }
+.zoom-in img { min-width: 0; object-fit: contain; }
+.zoom-in.two img:first-child { max-width: calc(100% - 20px - min(30vw, 44vh)); }
+.zoom-in.two img:last-child { max-width: min(30vw, 44vh); }
+@media (max-width: 700px) {
+  .tour-pair { flex-direction: column; align-items: center; gap: 16px; }
+  .pair-w { flex: none; width: 100%; }
+  .pair-a { flex: none; width: 210px; }
+  .zoom-in.two { flex-direction: column; gap: 12px; }
+  .zoom-in.two img:first-child { max-width: 100%; max-height: 35%; }
+  .zoom-in.two img:last-child { max-width: 100%; max-height: calc(65% - 12px); }
+}
