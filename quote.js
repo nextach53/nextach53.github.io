@@ -64,7 +64,7 @@
         }).join("") +
         (d.p === "ASHIYANA" ? '<p class="q-hint">Included: 1 Admin + 2 Users and 1 society with any number of wings and flats; bills, receipts and reminders on WhatsApp.</p>'
           : d.p === "DOCTOR" ? '<p class="q-hint">Included: the WhatsApp booking bot, queue alerts and receipts on WhatsApp.</p>'
-          : d.p === "DRIVE" ? '<p class="q-hint">Included: the booking link, driver offers on WhatsApp, quotes, receipts and invoices on WhatsApp. Drivers are not counted.</p>'
+          : d.p === "DRIVE" ? '<p class="q-hint">Included: driver, vehicle and self-drive bookings, the booking link, offers on WhatsApp, quotes, receipts and invoices on WhatsApp. Drivers are not counted.</p>'
           : d.p === "ONDUTY" ? '<p class="q-hint">Included: 3 users and 50 menu options, starter packs, leads, 4 languages, Linked WhatsApp or the Cloud API. More options in sets of 50.</p>'
           : d.p === "PUNCH" ? '<p class="q-hint">Included: face, ID-card, Bluetooth and location (GPS) punching.</p>'
           : '<label class="q-check"><input type="checkbox" data-p="' + d.p + '" data-k="remote"' + (r.remote ? " checked" : "") + "> " +
