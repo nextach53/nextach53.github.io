@@ -125,11 +125,13 @@ document.querySelectorAll(".wa-refer").forEach(function (a) {
 
 // 14-11-2026 / 15-11-2026: screen tour inside every product - a numbered tab shows its real screen; "View larger" opens it
 document.querySelectorAll(".p-tour").forEach(function (tour) {
+  // 21-12-2026: FEE and DORMA show the Windows and the Android screen side by side - a tab changes both
+  var img2 = tour.querySelector(".tour-img2"), both = img2 && !img2.closest("[hidden]");
   var img = tour.querySelector(".tour-img"), tabs = tour.querySelectorAll(".tour-tabs button"), loaded = false;
   var name = tour.closest("[data-product]").getAttribute("data-product");
   function preload() {        // the other screens load once this tour is near, so a tab switches at once
     if (loaded) return; loaded = true;
-    tabs.forEach(function (b) { new Image().src = b.getAttribute("data-img"); });
+    tabs.forEach(function (b) { new Image().src = b.getAttribute("data-img"); if (both) new Image().src = b.getAttribute("data-img2"); });
   }
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { preload(); io.disconnect(); } }, { rootMargin: "300px" });
@@ -140,20 +142,27 @@ document.querySelectorAll(".p-tour").forEach(function (tour) {
       tabs.forEach(function (t) { t.classList.toggle("on", t === b); t.setAttribute("aria-selected", t === b); });
       img.src = b.getAttribute("data-img");
       img.alt = name + " " + b.lastChild.textContent + " screen with demonstration data";
+      if (img2) {
+        img2.src = b.getAttribute("data-img2");
+        img2.alt = name + " " + b.lastChild.textContent + " on an Android phone with demonstration data";
+      }
       tour.querySelector(".tour-n").textContent = nxT("Screen " + ("0" + (k + 1)).slice(-2));
       tour.querySelector(".tour-t").textContent = b.getAttribute("data-t");
       tour.querySelector(".tour-d").textContent = b.getAttribute("data-d");
     });
   });
-  tour.querySelector(".tour-big").addEventListener("click", function () {
-    var box = document.createElement("div");
+  function zoom(pics) {
+    var box = document.createElement("div"), row = document.createElement("div");
     box.className = "zoom";
-    box.innerHTML = '<img alt=""><span>×</span>';
-    box.firstChild.src = img.src;
-    box.firstChild.alt = img.alt;
+    row.className = "zoom-in" + (pics.length > 1 ? " two" : "");
+    pics.forEach(function (p) { var i = new Image(); i.src = p.src; i.alt = p.alt; row.appendChild(i); });
+    box.appendChild(row);
+    box.insertAdjacentHTML("beforeend", "<span>×</span>");
     box.addEventListener("click", function () { box.remove(); });
     document.body.appendChild(box);
-  });
+  }
+  tour.querySelector(".tour-big").addEventListener("click", function () { zoom(both ? [img, img2] : [img]); });
+  if (both) [img, img2].forEach(function (p) { p.addEventListener("click", function () { zoom([p]); }); });   // tap one = only that one, large
 });
 
 // 14-11-2026: "Ask us" panel - the question goes to the developer's WhatsApp (DEV_WA), not Customer Care
@@ -307,3 +316,20 @@ document.addEventListener("DOMContentLoaded", function () {
   var start = m ? m[1] : saved || "en";
   if (start !== "en") set(start, !!m); else sel.value = "en";
 });
+
+/* ---------- 21-12-2026: poster QR codes open nextach.in/#book, #punch ... (other languages ?lang=hi#book). Pictures load and the
+   language is swapped while the page scrolls, so it stopped above or below the product. For the first seconds the section is kept
+   at the top, until the visitor touches, scrolls or types. ---------- */
+(function () {
+  var id = location.hash.slice(1), el = /^[a-z-]+$/.test(id) && id !== "top" && document.getElementById(id);
+  if (!el) return;
+  var end = Date.now() + 7000, t = setInterval(land, 200), ev = ["wheel", "touchstart", "pointerdown", "keydown"];
+  function stop() { clearInterval(t); ev.forEach(function (e) { removeEventListener(e, stop); }); }
+  function land() {
+    if (Date.now() > end || location.hash.slice(1) !== id) return stop();
+    var gap = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0, d = el.getBoundingClientRect().top - gap;
+    if (Math.abs(d) > 3) window.scrollTo({ top: window.pageYOffset + d, behavior: "instant" });
+  }
+  ev.forEach(function (e) { addEventListener(e, stop, { passive: true }); });
+  land();
+})();
