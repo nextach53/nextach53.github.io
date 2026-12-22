@@ -166,7 +166,7 @@ document.querySelectorAll(".p-tour").forEach(function (tour) {
 });
 
 // 14-11-2026: "Ask us" panel - the question goes to the developer's WhatsApp (DEV_WA), not Customer Care
-var DEV_WA = "919179172153";   // 14-12-2026 (owner): every site message goes to Nextach Care (70002 15253 = calls & sales only)
+var DEV_WA = "919179172153";   // 14-12-2026 (owner): every site message goes to Nextach Care (91099 55733 = calls & sales only)
 (function () {
   var panel = document.getElementById("ask-panel"), btn = document.querySelector(".ask-btn");
   if (!panel) return;
