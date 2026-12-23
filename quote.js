@@ -24,8 +24,8 @@
       fields: [["users", "Users (including Admin)", 3, 1, 1000000000], ["employees", "Doctors", 1, 1, 1000000000]] },
     { p: "DORMA", name: "NEXTACH DORMA", what: "Hostels & PGs", img: "product_dorma.png",
       fields: [["branches", "Branches / hostels", 1, 1, 1000000000], ["users", "Users (including Admin)", 3, 1, 1000000000]] },
-    // 08-12-2026 NEXTACH DRIVE: listed only when asked for (quote.html#drive) until it is on the website - then remove "soon"
-    { p: "DRIVE", name: "NEXTACH DRIVE", what: "Travel agents: bookings, drivers & fares (Android)", img: "product_drive.png", soon: true,
+    // 23-12-2026 (owner): NEXTACH DRIVE is listed for everybody (on the website since 09-12-2026)
+    { p: "DRIVE", name: "NEXTACH DRIVE", what: "Travel agents: bookings, drivers & fares (Android)", img: "product_drive.png",
       fields: [["users", "Users (including Admin)", 3, 1, 1000000000]] },     // 10-12-2026 (owner): vehicles unlimited + free
     { p: "FEE", name: "NEXTACH FEE", what: "Coaching & tutorial institutes", img: "product_fee.png",
       fields: [["branches", "Branches", 1, 1, 1000000000], ["users", "Users (including Admin)", 3, 1, 1000000000]] },
