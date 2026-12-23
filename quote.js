@@ -3,7 +3,7 @@
 // The owner prepares the quotation by hand and sends it on WhatsApp. quote.html?ref=CODE fills the referral code.
 (function () {
   var API = "https://checkin.nextach.in/api/quote";
-  var WA = "919179172153";
+  var WA = "919109920533";
   var STATES = ["Andaman and Nicobar Islands", "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chandigarh",
     "Chhattisgarh", "Dadra and Nagar Haveli and Daman and Diu", "Delhi", "Goa", "Gujarat", "Haryana", "Himachal Pradesh",
     "Jammu and Kashmir", "Jharkhand", "Karnataka", "Kerala", "Ladakh", "Lakshadweep", "Madhya Pradesh", "Maharashtra",
