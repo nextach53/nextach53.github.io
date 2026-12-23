@@ -17,6 +17,9 @@
       fields: [["users", "Users (including Admin)", 3, 1, 1000000000], ["employees", "Societies", 1, 1, 1000000000]] },
     { p: "BOOK", name: "NEXTACH BOOK", what: "Accounts, billing, GST & stock", img: "product_book.png",
       fields: [["branches", "Companies / branches", 1, 1, 1000000000], ["users", "Users (including Admin)", 3, 1, 1000000000]] },
+    // 23-12-2026 NEXTACH DAIRYBHAI: launched on the website; customers are unlimited, only users are counted
+    { p: "DAIRYBHAI", name: "NEXTACH DAIRYBHAI", what: "Milk parlours: daily delivery, brand order & monthly bills (Android)", img: "product_dairybhai.png",
+      fields: [["users", "Users (including Admin)", 3, 1, 1000000000]] },
     { p: "DOCTOR", name: "NEXTACH DOCTOR", what: "Clinics: WhatsApp booking, tokens & fees (Android)", img: "product_doctor.png",
       fields: [["users", "Users (including Admin)", 3, 1, 1000000000], ["employees", "Doctors", 1, 1, 1000000000]] },
     { p: "DORMA", name: "NEXTACH DORMA", what: "Hostels & PGs", img: "product_dorma.png",
@@ -50,7 +53,7 @@
     });
     var ref = (location.search.match(/[?&]ref=([A-Za-z0-9-]{4,20})/) || [])[1];    // quote.html?ref=NX-AB12CD fills the referral code
     if (ref) form.ref_code.value = ref.toUpperCase();
-    var want = (location.hash.match(/(ashiyana|book|doctor|dorma|drive|fee|onduty|punch)/gi) || []);    // quote.html#book+punch preselects
+    var want = (location.hash.match(/(ashiyana|book|dairybhai|doctor|dorma|drive|fee|onduty|punch)/gi) || []);    // quote.html#book+punch preselects
     want.forEach(function (w) { var cb = $("q-prods").querySelector('input[value="' + w.toUpperCase() + '"]'); if (cb) { cb.checked = true; cb.dispatchEvent(new Event("change")); } });
   }
 
@@ -63,6 +66,7 @@
           return "<label>" + f[1] + '<input type="number" min="' + f[3] + '" max="' + f[4] + '" value="' + r[f[0]] + '" data-p="' + d.p + '" data-k="' + f[0] + '"></label>';
         }).join("") +
         (d.p === "ASHIYANA" ? '<p class="q-hint">Included: 1 Admin + 2 Users and 1 society with any number of wings and flats; bills, receipts and reminders on WhatsApp.</p>'
+          : d.p === "DAIRYBHAI" ? '<p class="q-hint">Included: 3 users, any number of customers, routes and products, the WhatsApp bot in English and Hindi, and bills with UPI QR on WhatsApp.</p>'
           : d.p === "DOCTOR" ? '<p class="q-hint">Included: the WhatsApp booking bot, queue alerts and receipts on WhatsApp.</p>'
           : d.p === "DRIVE" ? '<p class="q-hint">Included: driver, vehicle and self-drive bookings, the booking link, offers on WhatsApp, quotes, receipts and invoices on WhatsApp. Drivers are not counted.</p>'
           : d.p === "ONDUTY" ? '<p class="q-hint">Included: 3 users and 50 menu options, starter packs, leads, 4 languages, Linked WhatsApp or the Cloud API. More options in sets of 50.</p>'
@@ -80,7 +84,7 @@
   function lineOf(d) {
     var r = req[d.p] || {};
     return d.fields.map(function (x) { return x[1].split(" (")[0] + ": " + r[x[0]]; }).join(", ") +
-      (r.remote && d.p !== "PUNCH" && d.p !== "DOCTOR" && d.p !== "DRIVE" && d.p !== "ASHIYANA" && d.p !== "ONDUTY" ? ", Web Services" : "") + (d.p === "FEE" ? ", Student & Faculty App (included)" : "");
+      (r.remote && d.p !== "PUNCH" && d.p !== "DOCTOR" && d.p !== "DRIVE" && d.p !== "ASHIYANA" && d.p !== "ONDUTY" && d.p !== "DAIRYBHAI" ? ", Web Services" : "") + (d.p === "FEE" ? ", Student & Faculty App (included)" : "");
   }
 
   function summary() {
