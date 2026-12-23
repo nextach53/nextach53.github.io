@@ -9,7 +9,7 @@
   "use strict";
   const WHERE = "h1,h2,h3,h4,.nx-ft-brand,.nx-ft-prod b,.nx-ft-prod strong,.nx-mock-product,.ap-head small,.nx-mock-info strong," +
     ".brand,.nx-dev b,.foot b,a.logo,.pt-name b,.nm,.q-prod b,.pz-name,.pz-ttl,.kick,.nx,#loginTutorialName,[data-nx-name]";
-  const PROD = "(?:ASHIYANA|BOOK|DOCTOR|DORMA|DRIVE|FEE|HEROES|MULTI|NIZAM|ONDUTY|PUNCH(?: WAVE)?|SUPER ADMIN)\\b";
+  const PROD = "(?:ASHIYANA|BOOK|DAIRYBHAI|DOCTOR|DORMA|DRIVE|FEE|HEROES|MULTI|NIZAM|ONDUTY|PUNCH(?: WAVE)?|SUPER ADMIN)\\b";
   const NAME = new RegExp("(NEX)(TACH)(\\s+(?:[-·]\\s+)?" + PROD + ")?", "gi"), ONLY = new RegExp("^\\s*" + PROD + "\\s*$", "i");
   // nextach.in: <script data-only> - only a text that is nothing but the name; its language switch keeps whole texts (a split one is not translated)
   const EXACT = document.currentScript && document.currentScript.hasAttribute("data-only"), FULL = new RegExp("^\\s*NEXTACH(\\s+" + PROD + ")?\\s*$");
