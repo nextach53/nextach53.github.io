@@ -1,6 +1,6 @@
 // NEXTACH website: WhatsApp buttons (Customer Care) and the scroll animation.
 // Change the WhatsApp number here only.
-var WA = "919179172153";
+var WA = "919109920533";
 
 // 02-12-2026 Languages: English / हिन्दी / العربية / Kiswahili. The page stays written in English (Super Admin -> Publish
 // rewrites prices, versions and posters in it); the visible texts are swapped here from i18n_hi/ar/sw.json
@@ -166,7 +166,7 @@ document.querySelectorAll(".p-tour").forEach(function (tour) {
 });
 
 // 14-11-2026: "Ask us" panel - the question goes to the developer's WhatsApp (DEV_WA), not Customer Care
-var DEV_WA = "919179172153";   // 14-12-2026 (owner): every site message goes to Nextach Care (91099 55733 = calls & sales only)
+var DEV_WA = "919109920533";   // 14-12-2026 (owner): every site message goes to Nextach Care (91099 55733 = calls & sales only)
 (function () {
   var panel = document.getElementById("ask-panel"), btn = document.querySelector(".ask-btn");
   if (!panel) return;
