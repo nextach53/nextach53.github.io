@@ -775,13 +775,6 @@ html[lang] body pre { font-family: Consolas, "Courier New", monospace; }
 @media (prefers-reduced-motion: reduce) { .pt-orb, .pt-spark { animation: none; } }
 [dir="rtl"] .h2-all { margin: 0 6px 0 0; }
 
-/* 14-12-2026: NEXTACH ONDUTY (between FEE and PUNCH) is "alt" and PUNCH plain; while ONDUTY is hidden PUNCH takes the "alt" look */
-#onduty[hidden] + #punch { background: var(--bg2); }
-#onduty[hidden] + #punch .p-text { order: 2; }
-#onduty[hidden] + #punch .p-tour .tour-tabs button:not(.on) { background: #fff; }
-#onduty[hidden] + #punch .p-plan { background: #fffdf7; }
-@media (max-width: 900px) { #onduty[hidden] + #punch .p-text { order: 0; } }
-
 /* 20-12-2026: 9 tiles (QUICKFIX removed) - the "on the way" tile fills its own row with 4 and 2 columns; with 3 columns it fits */
 @media (min-width: 1101px) { .pt-soon { grid-column: 1 / -1; } .pt-soon .pt-body p { max-width: 640px; } }
 @media (min-width: 541px) and (max-width: 820px) { .pt-soon { grid-column: 1 / -1; } }
