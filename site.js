@@ -333,3 +333,31 @@ document.addEventListener("DOMContentLoaded", function () {
   ev.forEach(function (e) { addEventListener(e, stop, { passive: true }); });
   land();
 })();
+
+/* ---------- 25-12-2026: scrolling product logos above the menu. The list is repeated until it fills the screen and moves by exactly
+   one list, so there is no gap or jump. It stands still under the mouse; with "reduce motion" on it is swiped by hand. ---------- */
+(function () {
+  var strip = document.getElementById("pstrip");
+  if (!strip || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var run = strip.querySelector(".ps-run"), set = run.querySelector(".ps-set"), last = 0;
+  function fit() {
+    var w = set.getBoundingClientRect().width;
+    if (!w) return;
+    for (var need = Math.ceil(strip.clientWidth / w) + 1; run.children.length < need;) {
+      var c = set.cloneNode(true);
+      c.setAttribute("aria-hidden", "true");
+      c.querySelectorAll("a").forEach(function (a) { a.tabIndex = -1; });
+      run.appendChild(c);
+    }
+    if (Math.abs(w - last) > .5) {
+      last = w;
+      strip.style.setProperty("--ps-w", -w + "px");
+      strip.style.setProperty("--ps-t", Math.round(w / 45) + "s");      // 45 pixels a second on every screen
+    }
+    strip.classList.add("on");
+  }
+  fit();
+  addEventListener("resize", fit);
+  addEventListener("load", fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();
