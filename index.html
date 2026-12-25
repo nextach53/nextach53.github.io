@@ -51,15 +51,31 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=85fe4d46">
+<link rel="stylesheet" href="style.css?v=3a831dd3">
 <!-- 02-12-2026 language (English / हिन्दी / العربية / Kiswahili): chosen before the page shows; the texts are swapped by site.js from i18n_<code>.json -->
 <script>(function(){try{var m=location.search.match(/[?&]lang=(en|hi|ar|sw)\b/),l=m?m[1]:localStorage.getItem("nx_lang");if(m)localStorage.setItem("nx_lang",l);if(l&&l!=="en"&&/^(hi|ar|sw)$/.test(l)){var d=document.documentElement;d.lang=l;if(l==="ar")d.dir="rtl";d.classList.add("i18n-wait");setTimeout(function(){d.classList.remove("i18n-wait")},3000);if(l==="hi"){var f=document.createElement("link");f.id="nx-font-hi";f.rel="stylesheet";f.href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap";document.head.appendChild(f);}}}catch(e){}})();</script>
 <script src="nx-names.js?v=e0217698" data-only defer></script>
 </head>
-<body>
+<body id="top">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="ig-grad" cx="0.3" cy="1.07" r="1.2"><stop offset="0" stop-color="#FDF497"/><stop offset="0.08" stop-color="#FDF497"/><stop offset="0.45" stop-color="#FD5949"/><stop offset="0.6" stop-color="#D6249F"/><stop offset="0.9" stop-color="#285AEB"/></radialGradient></defs><symbol id="ig-ico" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="url(#ig-grad)"/><rect x="7" y="7" width="18" height="18" rx="5.5" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="16" cy="16" r="4.4" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="21.6" cy="10.4" r="1.5" fill="#fff"/></symbol><symbol id="wa-ico" viewBox="0 0 32 32"><path fill="#fff" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4a10.4 10.4 0 0 1-1.8-5.7C5 9.9 9.9 5.2 16 5.2s11 4.7 11 10.6-4.9 10.6-11 10.6zm6-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.6-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.1-.3-.2-.7-.4z"/></symbol></svg>
 
-<header class="nav" id="top">
+<!-- ============ 25-12-2026 (owner): product logos + names scrolling above the menu, a click opens the product's section.
+     One <a> per product, A-Z; site.js repeats the list so that it runs without a gap ============ -->
+<div class="pstrip" id="pstrip" role="navigation" aria-label="Products">
+  <div class="ps-run"><div class="ps-set">
+    <a href="#ashiyana" data-launch="ASHIYANA"><i><img src="product_ashiyana.png" alt=""></i><b data-nx-name>NEXTACH ASHIYANA</b></a>
+    <a href="#book"><i><img src="product_book.png" alt=""></i><b data-nx-name>NEXTACH BOOK</b></a>
+    <a href="#dairybhai" data-launch="DAIRYBHAI"><i><img src="product_dairybhai.png" alt=""></i><b data-nx-name>NEXTACH DAIRYBHAI</b></a>
+    <a href="#doctor" data-launch="DOCTOR"><i><img src="product_doctor.png" alt=""></i><b data-nx-name>NEXTACH DOCTOR</b></a>
+    <a href="#dorma"><i><img src="product_dorma.png" alt=""></i><b data-nx-name>NEXTACH DORMA</b></a>
+    <a href="#drive" data-launch="DRIVE"><i><img src="product_drive.png" alt=""></i><b data-nx-name>NEXTACH DRIVE</b></a>
+    <a href="#fee"><i><img src="product_fee.png" alt=""></i><b data-nx-name>NEXTACH FEE</b></a>
+    <a href="#onduty" data-launch="ONDUTY"><i><img src="product_onduty.png" alt=""></i><b data-nx-name>NEXTACH ONDUTY</b></a>
+    <a href="#punch"><i><img src="product_punch.png" alt=""></i><b data-nx-name>NEXTACH PUNCH</b></a>
+  </div></div>
+</div>
+
+<header class="nav">
   <div class="wrap nav-in">
     <a class="logo" href="#top"><img src="nextach_mark.png" alt="">NEXTACH</a>
     <nav class="links">
@@ -716,7 +732,8 @@ f73a202d255f43ecdd04ac0a2bd664cf6f24515cf3fdb199db6829e10d467d27  NEXTACH_DAIRYB
 e4e14d65da695e2cf3337d3492d028e1dc063d790717dec821ba2dc8a8fd6305  NEXTACH_FEE_ANDROID_V1.0.2.apk
 c958632a9a099b7231d9905b609a7eacdb50a5a547aa4f77fcc463214b1b16cd  NEXTACH_ONDUTY_V1.0.2.apk
 b68b1a4b06b9160fe02a8035b61e15ad0361dd30cc040eea440158ca39a5b59e  NEXTACH_PUNCH_V1.0.2.apk
-c09a6b13b55de0325172665ec29095f10cdd555b1c3e2653963f54bb492b0f5c  NEXTACH_PUNCH_WAVE_V1.0.2.apk</pre></details>
+c09a6b13b55de0325172665ec29095f10cdd555b1c3e2653963f54bb492b0f5c  NEXTACH_PUNCH_WAVE_V1.0.2.apk
+122b7e07f63372c7641732da4994c806fffbc19fd491faf34b668c45c62cb48f  NEXTACH_NIZAM_Setup_V1.0.2.exe</pre></details>
   </div>
 </section>
 
@@ -809,6 +826,6 @@ c09a6b13b55de0325172665ec29095f10cdd555b1c3e2653963f54bb492b0f5c  NEXTACH_PUNCH_
   <button type="button" class="ask-btn ask-open" aria-controls="ask-panel" aria-expanded="false"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><use href="#wa-ico"></use></svg>Need Help</button>
 </aside>
 
-<script src="site.js?v=ef5e6d28"></script>
+<script src="site.js?v=853787fa"></script>
 </body>
 </html>
