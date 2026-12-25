@@ -807,3 +807,21 @@ html[dir="rtl"] :is(.h2-punch, .f-punch) { text-align: right; }
   .zoom-in.two img:first-child { max-width: 100%; max-height: 35%; }
   .zoom-in.two img:last-child { max-width: 100%; max-height: calc(65% - 12px); }
 }
+
+/* ---------- 25-12-2026: scrolling product logos + names above the menu (site.js adds .on and the repeats) ---------- */
+.pstrip { overflow-x: auto; background: #fff; border-bottom: 2px solid var(--gold); direction: ltr; scrollbar-width: none; }
+.pstrip::-webkit-scrollbar { display: none; }
+.pstrip.on { overflow: hidden; }
+.ps-run { display: flex; width: max-content; }
+.ps-set { display: flex; flex: none; }
+.pstrip.on .ps-run { animation: ps-move var(--ps-t, 45s) linear infinite; }
+.pstrip.on:hover .ps-run, .pstrip.on:focus-within .ps-run { animation-play-state: paused; }
+@keyframes ps-move { to { transform: translateX(var(--ps-w, 0)); } }
+.ps-set a { display: flex; align-items: center; gap: 9px; padding: 7px 20px; text-decoration: none; white-space: nowrap; font: 700 14px Poppins, sans-serif; letter-spacing: .4px; }
+.ps-set a:hover { background: var(--bg2); }
+.ps-set a:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; }
+.ps-set i { display: block; width: 42px; height: 36px; overflow: hidden; flex: none; }      /* only the picture: the name inside the logo is too small here */
+.ps-set i img { width: 42px; height: auto; margin-top: -7px; }
+.ps-set a[href="#dairybhai"] i { height: 29px; }      /* its name sits higher in the logo */
+@media (max-width: 560px) { .ps-set a { padding: 6px 13px; font-size: 13px; gap: 7px; } .ps-set i { width: 35px; height: 30px; } .ps-set i img { width: 35px; margin-top: -6px; } .ps-set a[href="#dairybhai"] i { height: 24px; } }
+@media print { .pstrip { display: none; } }
