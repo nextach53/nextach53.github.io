@@ -1,94 +1,87 @@
 {
  "products": {
   "ASHIYANA": {
-   "built": "2026-12-23T22:01:44",
-   "code": 24,
+   "built": "2026-12-28T00:12:06",
+   "code": 27,
    "file": "NEXTACH_ASHIYANA_V1.0.2.apk",
-   "updated": "2026-12-23T22:01:37",
+   "updated": "2026-12-28T00:11:59",
    "version": "1.0.2"
   },
   "BOOK": {
-   "built": "2026-12-23T21:57:44",
-   "code": 36,
+   "built": "2026-12-28T00:08:19",
+   "code": 38,
    "file": "NEXTACH_BOOK_Setup_V1.0.2.exe",
-   "updated": "2026-12-23T22:41:09",
+   "updated": "2026-12-28T00:37:03",
    "version": "1.0.2"
   },
   "DAIRYBHAI": {
-   "built": "2026-12-23T22:07:44",
-   "code": 5,
+   "built": "2026-12-28T00:17:02",
+   "code": 9,
    "file": "NEXTACH_DAIRYBHAI_V1.0.2.apk",
-   "updated": "2026-12-23T22:07:38",
+   "updated": "2026-12-28T00:16:56",
    "version": "1.0.2"
   },
   "DOCTOR": {
-   "built": "2026-12-23T22:12:29",
-   "code": 55,
+   "built": "2026-12-28T00:20:41",
+   "code": 57,
    "file": "NEXTACH_DOCTOR_V1.0.2.apk",
-   "updated": "2026-12-23T22:12:22",
+   "updated": "2026-12-28T00:20:36",
    "version": "1.0.2"
   },
   "DORMA": {
-   "built": "2026-12-23T22:12:38",
-   "code": 35,
+   "built": "2026-12-28T00:20:49",
+   "code": 37,
    "file": "NEXTACH_DORMA_Setup_V1.0.2.exe",
-   "updated": "2026-12-23T22:45:31",
+   "updated": "2026-12-28T00:51:51",
    "version": "1.0.2"
   },
   "DORMA_ANDROID": {
-   "built": "2026-12-23T22:43:31",
-   "code": 8,
+   "built": "2026-12-28T00:38:11",
+   "code": 10,
    "file": "NEXTACH_DORMA_ANDROID_V1.0.2.apk",
-   "updated": "2026-12-23T22:43:24",
+   "updated": "2026-12-28T00:38:04",
    "version": "1.0.2"
   },
   "DRIVE": {
-   "built": "2026-12-23T22:48:28",
-   "code": 32,
+   "built": "2026-12-28T00:46:56",
+   "code": 34,
    "file": "NEXTACH_DRIVE_V1.0.2.apk",
-   "updated": "2026-12-23T22:48:22",
+   "updated": "2026-12-28T00:46:31",
    "version": "1.0.2"
   },
   "FEE": {
-   "built": "2026-12-23T22:45:52",
-   "code": 40,
+   "built": "2026-12-28T00:47:13",
+   "code": 42,
    "file": "NEXTACH_FEE_Setup_V1.0.2.exe",
-   "updated": "2026-12-23T23:17:46",
+   "updated": "2026-12-28T01:24:00",
    "version": "1.0.2"
   },
   "FEE_ANDROID": {
-   "built": "2026-12-23T22:49:34",
-   "code": 7,
+   "built": "2026-12-28T00:53:27",
+   "code": 9,
    "file": "NEXTACH_FEE_ANDROID_V1.0.2.apk",
-   "updated": "2026-12-23T22:49:28",
-   "version": "1.0.2"
-  },
-  "NIZAM": {
-   "built": "2026-12-24T20:37:18",
-   "code": 1,
-   "file": "NEXTACH_NIZAM_Setup_V1.0.2.exe",
-   "updated": "2026-12-24T21:17:19",
+   "updated": "2026-12-28T00:53:19",
    "version": "1.0.2"
   },
   "ONDUTY": {
-   "built": "2026-12-23T22:53:57",
-   "code": 19,
+   "built": "2026-12-28T01:31:11",
+   "code": 21,
    "file": "NEXTACH_ONDUTY_V1.0.2.apk",
-   "updated": "2026-12-23T22:53:50",
+   "updated": "2026-12-28T01:31:01",
    "version": "1.0.2"
   },
   "PUNCH": {
-   "built": "2026-12-23T23:02:32",
-   "code": 93,
+   "built": "2026-12-28T01:34:32",
+   "code": 95,
    "file": "NEXTACH_PUNCH_V1.0.2.apk",
-   "updated": "2026-12-23T23:00:35",
+   "updated": "2026-12-28T01:32:21",
    "version": "1.0.2"
   },
   "PUNCH_WAVE": {
-   "built": "2026-12-23T23:02:34",
-   "code": 69,
+   "built": "2026-12-28T01:34:33",
+   "code": 71,
    "file": "NEXTACH_PUNCH_WAVE_V1.0.2.apk",
-   "updated": "2026-12-23T23:02:26",
+   "updated": "2026-12-28T01:34:27",
    "version": "1.0.2"
   }
  }
