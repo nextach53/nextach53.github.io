@@ -30,9 +30,9 @@
     { p: "FEE", name: "NEXTACH FEE", what: "Coaching & tutorial institutes", img: "product_fee.png",
       fields: [["branches", "Branches", 1, 1, 1000000000], ["users", "Users (including Admin)", 3, 1, 1000000000]] },
     // 14-12-2026 NEXTACH ONDUTY: launched on the website (14-12-2026)
-    // "employees" = the number of OPTIONS (Super Admin reads it so); 50 included, extra options in sets of 50
+    // "employees" = the number of OPTIONS (Super Admin reads it so); 20 included, extra options in sets of 20 (27-12-2026)
     { p: "ONDUTY", name: "NEXTACH ONDUTY", what: "WhatsApp bot for any business (Android)", img: "product_onduty.png",
-      fields: [["users", "Users (including Admin)", 3, 1, 1000000000], ["employees", "Menu options", 50, 1, 1000000000]] },
+      fields: [["users", "Users (including Admin)", 3, 1, 1000000000], ["employees", "Menu options", 20, 1, 1000000000]] },
     { p: "PUNCH", name: "NEXTACH PUNCH", what: "Staff attendance & payroll (Android)", img: "product_punch.png",
       fields: [["users", "Users (including Admin)", 3, 1, 1000000000], ["employees", "Employees", 3, 1, 1000000000]] }
   ];
@@ -69,11 +69,9 @@
           : d.p === "DAIRYBHAI" ? '<p class="q-hint">Included: 3 users, any number of customers, routes and products, the WhatsApp bot in English and Hindi, and bills with UPI QR on WhatsApp.</p>'
           : d.p === "DOCTOR" ? '<p class="q-hint">Included: the WhatsApp booking bot, queue alerts and receipts on WhatsApp.</p>'
           : d.p === "DRIVE" ? '<p class="q-hint">Included: driver, vehicle and self-drive bookings, the booking link, offers on WhatsApp, quotes, receipts and invoices on WhatsApp. Drivers are not counted.</p>'
-          : d.p === "ONDUTY" ? '<p class="q-hint">Included: 3 users and 50 menu options, starter packs, leads, 4 languages, Linked WhatsApp or the Cloud API. More options in sets of 50.</p>'
+          : d.p === "ONDUTY" ? '<p class="q-hint">Included: 3 users and 20 menu options, starter packs, leads, 4 languages, Linked WhatsApp or the Cloud API. More options in sets of 20.</p>'
           : d.p === "PUNCH" ? '<p class="q-hint">Included: face, ID-card, Bluetooth and location (GPS) punching.</p>'
-          : '<label class="q-check"><input type="checkbox" data-p="' + d.p + '" data-k="remote"' + (r.remote ? " checked" : "") + "> " +
-            "Web Services - online login (use it from a browser / mobile outside your office)</label>" +
-            (d.p === "BOOK" ? '<p class="q-hint">Stock locations (godowns / shops): as many as you need.</p>' : "") +
+          : (d.p === "BOOK" ? '<p class="q-hint">Stock locations (godowns / shops): as many as you need.</p>' : "") +
             (d.p === "FEE" ? '<p class="q-hint">Included: the Student &amp; Faculty App - phone app for faculty (daily performance, monthly targets, class attendance) and students (attendance by location, own performance).</p>' : "")) + "</div></div>";
     }).join("") || '<p class="q-hint">Choose a product above.</p>';
     $("q-reqs").querySelectorAll("input").forEach(function (i) {
@@ -84,7 +82,7 @@
   function lineOf(d) {
     var r = req[d.p] || {};
     return d.fields.map(function (x) { return x[1].split(" (")[0] + ": " + r[x[0]]; }).join(", ") +
-      (r.remote && d.p !== "PUNCH" && d.p !== "DOCTOR" && d.p !== "DRIVE" && d.p !== "ASHIYANA" && d.p !== "ONDUTY" && d.p !== "DAIRYBHAI" ? ", Web Services" : "") + (d.p === "FEE" ? ", Student & Faculty App (included)" : "");
+      (d.p === "FEE" ? ", Student & Faculty App (included)" : "");
   }
 
   function summary() {
