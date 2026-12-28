@@ -62,6 +62,19 @@ document.querySelectorAll("a.dl[data-file]").forEach(function (a) {
   });
 });
 
+// 28-12-2026 (owner): "Update" in an installed program downloads at once. Programs of before today open nextach.in/?update=1#product:
+// the right file for this device starts by itself. Not #punch: the older PUNCH and PUNCH Wave both open that link.
+window.addEventListener("load", function () {
+  var m = /^#([a-z]+)$/.exec(location.hash);
+  if (!/[?&]update=1(&|$)/.test(location.search) || !m || m[1] === "punch") return;
+  var kind = /Android/i.test(navigator.userAgent) ? /\.apk$/i : /Windows/i.test(navigator.userAgent) ? /\.exe$/i : null;
+  var box = document.getElementById(m[1]);
+  if (!kind || !box) return;
+  var a = [].filter.call(box.querySelectorAll("a.dl[data-file]"), function (x) { return kind.test(x.getAttribute("data-file")) && !x.closest("[hidden]"); })[0];
+  try { if (sessionStorage.getItem("nxUpd") === location.hash) return; sessionStorage.setItem("nxUpd", location.hash); } catch (e) {}
+  if (a) a.click();
+});
+
 // 19-11-2026: the download goes on; this box explains the warnings Windows / Android show for new software, so a customer
 // does not think the setup is unsafe and stop. Windows steps for the .exe, Android steps for the .apk.
 function installHelp(file, name) {
