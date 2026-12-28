@@ -62,7 +62,8 @@
   <h2>3. Device permissions</h2>
   <ul>
     <li><b>Camera</b>: to scan faces and ID card QR codes for attendance, and to take employee photos. Camera frames are
-      processed on the device and are not uploaded.</li>
+      processed on the device. PUNCH Wave sends face pictures only to the business's own PUNCH phone: over Bluetooth, or
+      through the NEXTACH mailbox when that phone is not near (section 7A).</li>
     <li><b>Fingerprint / biometrics</b>: to unlock the app login using Android's own fingerprint prompt. The app never
       receives or stores fingerprints.</li>
     <li><b>Internet</b>: for the daily licence check-in (section 7), for Google Drive backup and, if the Admin links WhatsApp, for sending WhatsApp messages.</li>
@@ -143,14 +144,18 @@
     address is not stored. GitHub also counts downloads of its files under its own privacy policy.</p>
 
   <h2>7A. Location punching through PUNCH Wave (optional)</h2>
-  <p>A business with several work sites can switch on "Punch from work locations over the Internet" on its PUNCH phone.
+  <p>A business with several work sites can switch on "Punches and face photos from other sites over the Internet" on its PUNCH phone.
     An employee set to punch by location then marks IN / OUT in PUNCH Wave at one of the work locations the Admin saved.
     The punch travels from the employee's phone to the business's PUNCH phone through a NEXTACH mailbox
-    (checkin.nextach.in). Each punch contains only: the employee code, the phone's model and app code, a random punch number,
+    (checkin.nextach.in). Each punch contains: the employee code, the phone's model and app code, a random punch number,
     the GPS latitude, longitude and accuracy at the moment of the punch, whether a fake-location app was detected, and the
     time. The answer (IN / OUT, time, on time / late) goes back the same way. The mailbox also holds, for each linked
     employee, the punch setting and the work locations (names, latitude, longitude, distance allowed) so PUNCH Wave can show
     them.</p>
+  <p>When the employee marks IN / OUT by a face or ID card scan at a work location, the punch also contains one small face
+    picture or the code of the card. An employee who is not near the PUNCH phone can also send face photos for enrolment
+    through the mailbox. These photos are encrypted on the employee's phone; only the business's PUNCH phone can open them,
+    NEXTACH cannot. They are used only after the business's Admin approves them.</p>
   <p>Punches and answers are signed with a key that only the employee's phone and the PUNCH phone know, so NEXTACH cannot
     make or change them. A punch is deleted from the mailbox as soon as the PUNCH phone has collected it, and at the latest
     after 3 days; answers are deleted after 3 days; the settings of an employee are deleted when the phone is unlinked, and
