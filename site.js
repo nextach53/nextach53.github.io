@@ -138,13 +138,11 @@ document.querySelectorAll(".wa-refer").forEach(function (a) {
 
 // 14-11-2026 / 15-11-2026: screen tour inside every product - a numbered tab shows its real screen; "View larger" opens it
 document.querySelectorAll(".p-tour").forEach(function (tour) {
-  // 21-12-2026: FEE and DORMA show the Windows and the Android screen side by side - a tab changes both
-  var img2 = tour.querySelector(".tour-img2"), both = img2 && !img2.closest("[hidden]");
   var img = tour.querySelector(".tour-img"), tabs = tour.querySelectorAll(".tour-tabs button"), loaded = false;
   var name = tour.closest("[data-product]").getAttribute("data-product");
   function preload() {        // the other screens load once this tour is near, so a tab switches at once
     if (loaded) return; loaded = true;
-    tabs.forEach(function (b) { new Image().src = b.getAttribute("data-img"); if (both) new Image().src = b.getAttribute("data-img2"); });
+    tabs.forEach(function (b) { new Image().src = b.getAttribute("data-img"); });
   }
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { preload(); io.disconnect(); } }, { rootMargin: "300px" });
@@ -155,10 +153,6 @@ document.querySelectorAll(".p-tour").forEach(function (tour) {
       tabs.forEach(function (t) { t.classList.toggle("on", t === b); t.setAttribute("aria-selected", t === b); });
       img.src = b.getAttribute("data-img");
       img.alt = name + " " + b.lastChild.textContent + " screen with demonstration data";
-      if (img2) {
-        img2.src = b.getAttribute("data-img2");
-        img2.alt = name + " " + b.lastChild.textContent + " on an Android phone with demonstration data";
-      }
       tour.querySelector(".tour-n").textContent = nxT("Screen " + ("0" + (k + 1)).slice(-2));
       tour.querySelector(".tour-t").textContent = b.getAttribute("data-t");
       tour.querySelector(".tour-d").textContent = b.getAttribute("data-d");
@@ -174,8 +168,7 @@ document.querySelectorAll(".p-tour").forEach(function (tour) {
     box.addEventListener("click", function () { box.remove(); });
     document.body.appendChild(box);
   }
-  tour.querySelector(".tour-big").addEventListener("click", function () { zoom(both ? [img, img2] : [img]); });
-  if (both) [img, img2].forEach(function (p) { p.addEventListener("click", function () { zoom([p]); }); });   // tap one = only that one, large
+  tour.querySelector(".tour-big").addEventListener("click", function () { zoom([img]); });
 });
 
 // 14-11-2026: "Ask us" panel - the question goes to the developer's WhatsApp (DEV_WA), not Customer Care
