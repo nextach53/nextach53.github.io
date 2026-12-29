@@ -4,84 +4,70 @@
    "built": "2026-12-28T15:01:48",
    "code": 29,
    "file": "NEXTACH_ASHIYANA_V1.0.2.apk",
-   "updated": "2026-12-28T15:01:42",
+   "updated": "2026-12-28T15:01:44",
    "version": "1.0.2"
   },
   "BOOK": {
    "built": "2026-12-28T14:57:06",
    "code": 39,
    "file": "NEXTACH_BOOK_Setup_V1.0.2.exe",
-   "updated": "2026-12-28T15:26:59",
+   "updated": "2026-12-28T15:27:00",
    "version": "1.0.2"
   },
   "DAIRYBHAI": {
    "built": "2026-12-28T15:06:34",
    "code": 11,
    "file": "NEXTACH_DAIRYBHAI_V1.0.2.apk",
-   "updated": "2026-12-28T15:06:27",
+   "updated": "2026-12-28T15:06:28",
    "version": "1.0.2"
   },
   "DOCTOR": {
    "built": "2026-12-28T15:10:06",
    "code": 58,
    "file": "NEXTACH_DOCTOR_V1.0.2.apk",
-   "updated": "2026-12-28T15:10:01",
+   "updated": "2026-12-28T15:10:02",
    "version": "1.0.2"
   },
   "DORMA": {
    "built": "2026-12-28T15:10:13",
    "code": 38,
    "file": "NEXTACH_DORMA_Setup_V1.0.2.exe",
-   "updated": "2026-12-28T15:34:26",
-   "version": "1.0.2"
-  },
-  "DORMA_ANDROID": {
-   "built": "2026-12-28T00:38:11",
-   "code": 10,
-   "file": "NEXTACH_DORMA_ANDROID_V1.0.2.apk",
-   "updated": "2026-12-28T00:38:04",
+   "updated": "2026-12-28T15:34:28",
    "version": "1.0.2"
   },
   "DRIVE": {
    "built": "2026-12-28T15:33:17",
    "code": 36,
    "file": "NEXTACH_DRIVE_V1.0.2.apk",
-   "updated": "2026-12-28T15:33:11",
+   "updated": "2026-12-28T15:33:12",
    "version": "1.0.2"
   },
   "FEE": {
    "built": "2026-12-28T15:33:29",
    "code": 43,
    "file": "NEXTACH_FEE_Setup_V1.0.2.exe",
-   "updated": "2026-12-28T15:58:00",
-   "version": "1.0.2"
-  },
-  "FEE_ANDROID": {
-   "built": "2026-12-28T00:53:27",
-   "code": 9,
-   "file": "NEXTACH_FEE_ANDROID_V1.0.2.apk",
-   "updated": "2026-12-28T00:53:19",
+   "updated": "2026-12-28T15:58:02",
    "version": "1.0.2"
   },
   "ONDUTY": {
    "built": "2026-12-28T16:05:14",
    "code": 22,
    "file": "NEXTACH_ONDUTY_V1.0.2.apk",
-   "updated": "2026-12-28T16:05:01",
+   "updated": "2026-12-28T16:05:02",
    "version": "1.0.2"
   },
   "PUNCH": {
    "built": "2026-12-28T16:13:02",
    "code": 100,
    "file": "NEXTACH_PUNCH_V1.0.2.apk",
-   "updated": "2026-12-28T16:07:48",
+   "updated": "2026-12-28T16:07:50",
    "version": "1.0.2"
   },
   "PUNCH_WAVE": {
    "built": "2026-12-28T16:13:06",
    "code": 76,
    "file": "NEXTACH_PUNCH_WAVE_V1.0.2.apk",
-   "updated": "2026-12-28T16:12:49",
+   "updated": "2026-12-28T16:12:50",
    "version": "1.0.2"
   }
  }
